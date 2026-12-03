@@ -1657,7 +1657,7 @@ function DAIMinerWallet() {
     return (
       <Screen onLayout={onLayoutRootView}>
         <StatusBar barStyle="light-content" />
-        <Header title="Ask AI" t={t} onSettingsPress={openSettings} />
+        <Header title={t('chat.title')} t={t} onSettingsPress={openSettings} />
         <View style={{ flex: 1, backgroundColor: '#000' }}>
           <ChatScreen
             activeNodeUrl={activeNodeUrl}
@@ -1665,6 +1665,7 @@ function DAIMinerWallet() {
             selectedAddress={selectedAddress}
             balances={balances}
             getPrivateKey={getPrivateKey}
+            t={t}
           />
         </View>
         <TabBar currentScreen={currentScreen} onTabPress={handleTabPress} t={t} />

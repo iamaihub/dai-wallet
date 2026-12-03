@@ -14,6 +14,7 @@ const CODE_ALIAS = {
   zh: 'cn', cn: 'cn', yue: 'hk', hk: 'hk',
   ar: 'arab', arab: 'arab',
   fa: 'farsi', farsi: 'farsi', pes: 'farsi',
+  tha: 'th',
 };
 
 export function normalizeLanguageCode(code) {

@@ -21,9 +21,9 @@
   "dependencies": {
     "@expo-google-fonts/iceland": "^0.2.3",
     "@expo/metro-runtime": "~58.0.17",
-    "@qvac/fabric-android-arm64": "0.29.2",
-    "@qvac/fabric-ios": "0.29.2",
-    "@qvac/sdk": "0.24.0",
+    "@qvac/fabric-android-arm64": "0.34.0",
+    "@qvac/fabric-ios": "0.34.0",
+    "@qvac/sdk": "0.25.1",
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.0.26",
     "expo-build-properties": "~58.0.12",

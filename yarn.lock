@@ -1234,37 +1234,38 @@
   resolved "https://registry.yarnpkg.com/@oxc-project/types/-/types-0.154.0.tgz#0a4f2adaeef41d1931861adca8166b7615e5a49a"
   integrity sha512-KYOUGQFlLWR+s4QMV2Q9ko38TZm7EdO87Qm7rvZLqk/webse/cDjtyxKhg/47l0byCbs/k46LT8qc4PKjAikzA==
 
-"@qvac/asr-ggml-darwin-arm64@0.12.1":
-  version "0.12.1"
-  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml-darwin-arm64/-/asr-ggml-darwin-arm64-0.12.1.tgz#b8cd3c59a83fa710e194b416a2bef702fa83fca6"
-  integrity sha512-q1OEULhvVjRHeOuAg8r56z59b+UpFXbX/8rbYIpW59Irvz0AkgJxmjf7DzktrRPnJkBZUkD+2bjb3s96IWl4tA==
+"@qvac/asr-ggml-darwin-arm64@0.14.1":
+  version "0.14.1"
+  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml-darwin-arm64/-/asr-ggml-darwin-arm64-0.14.1.tgz#b89ef7df7944f8ce652cf9e309862eafc715c290"
+  integrity sha512-MVujeGTNbgmcwcbbCbQKNIK+0JftWsvP+nLY787VKrqL+yFBuBfXlcZaPVS2m6aFH5q9Kv9KayhLQYARvQ3Uxg==
 
-"@qvac/asr-ggml-darwin-x64@0.12.1":
-  version "0.12.1"
-  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml-darwin-x64/-/asr-ggml-darwin-x64-0.12.1.tgz#e177ed43be235f9af699dcd5228501970b764631"
-  integrity sha512-DCYcWyhEkzQ0lbNpHrb2nxsYcQPuxcWxxeg4eOnOBQzDZvTEeFPcPKvliqwHEgUbtZo/UdEixtqlqOMH5HkWmQ==
+"@qvac/asr-ggml-darwin-x64@0.14.1":
+  version "0.14.1"
+  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml-darwin-x64/-/asr-ggml-darwin-x64-0.14.1.tgz#fdf0e7436fe37b74b04a58a388a478a24aef71b4"
+  integrity sha512-gcuyOAGCkb0tAP3RLje/+R0av+RB9ojWZZuBtapS5ziSqmc7AObcaItVQMsjTivqPfL4SXGB5v+lFcuYbGWnsQ==
 
-"@qvac/asr-ggml-linux-arm64@0.12.1":
-  version "0.12.1"
-  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml-linux-arm64/-/asr-ggml-linux-arm64-0.12.1.tgz#13a14ec6429a7b854bcedebf64c146d5328efb14"
-  integrity sha512-3SmULYhu7s+Z2HTs6tKG/FKw8if3ermiN0hOCN1DUz/Tu8G+L2MSLFH9WfQFvFJuYpV7FRNlCD+GRnlkJ3ovIA==
+"@qvac/asr-ggml-linux-arm64@0.14.1":
+  version "0.14.1"
+  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml-linux-arm64/-/asr-ggml-linux-arm64-0.14.1.tgz#10391ecc3d2407235b586c7888bf2412e0b54909"
+  integrity sha512-HX2I3ee0lykEJzkuPr6kLZRzgZL5J6ZV4TShHt4VhowsVmrstvWQpRjpV8ekCzymBX5foCNYXmAUuTXXtmAi3w==
 
-"@qvac/asr-ggml-linux-x64@0.12.1":
-  version "0.12.1"
-  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml-linux-x64/-/asr-ggml-linux-x64-0.12.1.tgz#015ae33cfbe5f18d71f2b44d51a3bdadba970452"
-  integrity sha512-z4KUYdI9No/tdkpTP0nF9H4nxapckE8UKy0Hr60i2gqlyZi5L3os+RoaTyjKalkZlE9is+HXvvZR85E9afy5cA==
+"@qvac/asr-ggml-linux-x64@0.14.1":
+  version "0.14.1"
+  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml-linux-x64/-/asr-ggml-linux-x64-0.14.1.tgz#d7df20457f31e85b1741d8f3469480be17697182"
+  integrity sha512-mkuSkGdP20t3D8ygkdnNxJXnnPfVPOeyaLkgcUnX95033uYpw0gRMVfQQZiuIF0x1QFZB0UuTyDzuZ2VhsqcOA==
 
-"@qvac/asr-ggml-win32-x64@0.12.1":
-  version "0.12.1"
-  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml-win32-x64/-/asr-ggml-win32-x64-0.12.1.tgz#e6498eb6cd577cbd114bb53f2e7151bf144da013"
-  integrity sha512-gFNwVWwosUfasgnl+AkeLQ64GHnsaHOSl3hZad+TtM32SMrK8AXPxDOoJWLOgCjmy/IQZxwFQJRLHGtx7OvpLA==
+"@qvac/asr-ggml-win32-x64@0.14.1":
+  version "0.14.1"
+  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml-win32-x64/-/asr-ggml-win32-x64-0.14.1.tgz#9f781fa230485da3ec6e5e38314bf557d42439ec"
+  integrity sha512-mTi02XXyB6fNTTYUoSymUW03OV5Qr1TRXhK3bR9wihThMN6+lvAurzsDOTIEwOqCP/38Ojz3XrzDGL4oF425SA==
 
-"@qvac/asr-ggml@^0.12.0":
-  version "0.12.1"
-  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml/-/asr-ggml-0.12.1.tgz#58747d557593126a86635c79c9d0efeb1ff34a4e"
-  integrity sha512-oBAlFOXXFEuMcyMycGAw+sRR9fWbiaRz8z+wXCnwh5mOAtv7IgWq2cOlCmRyxJklcCKH7ARQozToX9B7xJgdaw==
+"@qvac/asr-ggml@^0.14.1":
+  version "0.14.1"
+  resolved "https://registry.yarnpkg.com/@qvac/asr-ggml/-/asr-ggml-0.14.1.tgz#2ceba6193e4e2c871e9485ee9bafbb9ce5f603a6"
+  integrity sha512-diXETvVm3owDGcNUv4bcQQw8xKA5in68jkyn18WuljX0YiJYHF42jbMVhQNbc01yZVW4ilYBKzhkaesbUiQzew==
   dependencies:
     "@qvac/error" "^0.1.0"
+    "@qvac/fabric" "^0.34.0"
     "@qvac/infer-base" "^0.8.0"
     "@qvac/logging" "^0.1.0"
     bare-fs "^4.7.1"
@@ -1272,43 +1273,44 @@
     bare-process "^4.2.2"
     bare-url "^2.4.5"
   optionalDependencies:
-    "@qvac/asr-ggml-darwin-arm64" "0.12.1"
-    "@qvac/asr-ggml-darwin-x64" "0.12.1"
-    "@qvac/asr-ggml-linux-arm64" "0.12.1"
-    "@qvac/asr-ggml-linux-x64" "0.12.1"
-    "@qvac/asr-ggml-win32-x64" "0.12.1"
+    "@qvac/asr-ggml-darwin-arm64" "0.14.1"
+    "@qvac/asr-ggml-darwin-x64" "0.14.1"
+    "@qvac/asr-ggml-linux-arm64" "0.14.1"
+    "@qvac/asr-ggml-linux-x64" "0.14.1"
+    "@qvac/asr-ggml-win32-x64" "0.14.1"
 
-"@qvac/audiogen-ggml-darwin-arm64@0.10.1":
-  version "0.10.1"
-  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml-darwin-arm64/-/audiogen-ggml-darwin-arm64-0.10.1.tgz#3938bfe95724e7fca7e8b5a3b0213cacdca72254"
-  integrity sha512-8U6mYIn67SJCnafWukJJ+xRRRX+27o0qWTpC5K2+HMHx8XddjPv6hOt2nYoenFgZF+eBxF+VcCoBqI3rjqcRow==
+"@qvac/audiogen-ggml-darwin-arm64@0.12.1":
+  version "0.12.1"
+  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml-darwin-arm64/-/audiogen-ggml-darwin-arm64-0.12.1.tgz#994207c1e0a773604b5a156eff9cd58ede0f6dbd"
+  integrity sha512-Ua4h+IxcNE8aOw1ZHXudVLCFJy0sGc33QpSZwzTRaNjNOZOMdwlE/n6BAvVMYhv0TmRK01L4pdY57lQ41KkOHg==
 
-"@qvac/audiogen-ggml-darwin-x64@0.10.1":
-  version "0.10.1"
-  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml-darwin-x64/-/audiogen-ggml-darwin-x64-0.10.1.tgz#d2ddf8e110129d577a3c576b3a4a9c5403fdae35"
-  integrity sha512-U38mp2NfdB7cm9MvTi7cS34L5I0gRkLC52PyFDSvvTY3mRDvmJsWybSRyyeHBj+xn+RiHLYmKQENfZBXz+HPTw==
+"@qvac/audiogen-ggml-darwin-x64@0.12.1":
+  version "0.12.1"
+  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml-darwin-x64/-/audiogen-ggml-darwin-x64-0.12.1.tgz#8016600da1bd7462261e09c5dfe6dc8fd0e1ba7e"
+  integrity sha512-Bp6YOaPlmWQt7mH59UVUobQn1Ck7iUYG/7sMA837hDrtyN4U+fBn0GmDHKJzYb4O00aAf0srdrDnCkSV4HcKJw==
 
-"@qvac/audiogen-ggml-linux-arm64@0.10.1":
-  version "0.10.1"
-  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml-linux-arm64/-/audiogen-ggml-linux-arm64-0.10.1.tgz#82f9804f1f112ecd16e513e526aa751256b97fc2"
-  integrity sha512-f88EqGAgeiJG/+NXUYh9hTDf7GmXXrFa1tQmYRQEAu1C+zNcagSRyOOCKIqY67xBTY7aiRQ3UqWO5diAHYQFsQ==
+"@qvac/audiogen-ggml-linux-arm64@0.12.1":
+  version "0.12.1"
+  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml-linux-arm64/-/audiogen-ggml-linux-arm64-0.12.1.tgz#4db7632700c277dd097097278f104e909e4d802d"
+  integrity sha512-yIijeJoJ9WGPNbzxgAQjaOeNHlddLNoWT4i6ECrX3HsYNxFEId+WHc/3+JMJWjmV2+ZxsfAFrEa8xL43U5/f6w==
 
-"@qvac/audiogen-ggml-linux-x64@0.10.1":
-  version "0.10.1"
-  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml-linux-x64/-/audiogen-ggml-linux-x64-0.10.1.tgz#8ffd4e8d95c4bad0de4d250851d122b1d663ba09"
-  integrity sha512-GSoz/rPHaMnlWFRVlda6EN4KxyxJMgUfar7haxqC1RcEwOs8YYEWfC7ZY++/Tl4+1OHir3Xk3esBcA+OgnySDg==
+"@qvac/audiogen-ggml-linux-x64@0.12.1":
+  version "0.12.1"
+  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml-linux-x64/-/audiogen-ggml-linux-x64-0.12.1.tgz#2a7c6419f5005d9af654f66ca9094abf4ab60792"
+  integrity sha512-Cn2BVnNr82yK0HsnKSGsza/vn1zsavueQz8smvKBaZ/Hww3lVWe4cXxVipPsOvj/ekEF4FrIAREcLi0YU+x4sg==
 
-"@qvac/audiogen-ggml-win32-x64@0.10.1":
-  version "0.10.1"
-  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml-win32-x64/-/audiogen-ggml-win32-x64-0.10.1.tgz#26a79b28988019fb6566ba3da6c71a877c84a685"
-  integrity sha512-ChBWg26PCKy/W/94OjIaEY7VkfrLaMDbBnaOHzEb9jyQT1N7Z4PNg2Vgl7sEK1fzFYPi/2F9Gww0IwsWN1Vr+A==
+"@qvac/audiogen-ggml-win32-x64@0.12.1":
+  version "0.12.1"
+  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml-win32-x64/-/audiogen-ggml-win32-x64-0.12.1.tgz#98a3e5dc08fcc6f2c4c0d874c8e55142a2c0ae40"
+  integrity sha512-cPSbkE3g1T2X/Kx3oPIZkP8oac5pU7SfVX9oTvkNyH52XleOiyu5mtz/D2TjznVtzKv6js4SEzlK+e+MeKXNkw==
 
-"@qvac/audiogen-ggml@^0.10.1":
-  version "0.10.1"
-  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml/-/audiogen-ggml-0.10.1.tgz#67f54d5de3cde7e64cdb52811a2a0021838d9b4c"
-  integrity sha512-U3Iyy+Iqeol9MzzYPThWC41B4ciAgsic0vulkT+NR7FZuY3bHzuuJYHHd4zvcwNeJZMijg69/192MlfC6IM8Jw==
+"@qvac/audiogen-ggml@^0.12.1":
+  version "0.12.1"
+  resolved "https://registry.yarnpkg.com/@qvac/audiogen-ggml/-/audiogen-ggml-0.12.1.tgz#d32bc140133728269be345ba7600e996fe5db30c"
+  integrity sha512-ueWqRNvMq3qgNE0040fBbUBSV4z0cHYAC2/Lw5jnidRbnHshuRBizAOT6IK99bcyjrKkZW/MkGaXk5C7FrXLOw==
   dependencies:
     "@qvac/error" "^0.1.1"
+    "@qvac/fabric" "^0.34.0"
     "@qvac/infer-base" "^0.8.0"
     "@qvac/logging" "^0.1.0"
     bare-ffmpeg "^1.4.0"
@@ -1317,29 +1319,36 @@
     bare-path "^3.0.0"
     bare-process "^4.2.2"
   optionalDependencies:
-    "@qvac/audiogen-ggml-darwin-arm64" "0.10.1"
-    "@qvac/audiogen-ggml-darwin-x64" "0.10.1"
-    "@qvac/audiogen-ggml-linux-arm64" "0.10.1"
-    "@qvac/audiogen-ggml-linux-x64" "0.10.1"
-    "@qvac/audiogen-ggml-win32-x64" "0.10.1"
+    "@qvac/audiogen-ggml-darwin-arm64" "0.12.1"
+    "@qvac/audiogen-ggml-darwin-x64" "0.12.1"
+    "@qvac/audiogen-ggml-linux-arm64" "0.12.1"
+    "@qvac/audiogen-ggml-linux-x64" "0.12.1"
+    "@qvac/audiogen-ggml-win32-x64" "0.12.1"
 
-"@qvac/bci-whispercpp@^0.15.0":
-  version "0.15.1"
-  resolved "https://registry.yarnpkg.com/@qvac/bci-whispercpp/-/bci-whispercpp-0.15.1.tgz#67a696e1bdfda8d4269c91c6011b58170cff2f6d"
-  integrity sha512-lTqU70eSrFRamsThehxonPGdLHZMGQ2ObfrdFLvfaDoE12Plj/pe3nnCfe/0wCDizdtWD0SfwoxPppH+xbGDcQ==
+"@qvac/bci-whispercpp@^0.17.1":
+  version "0.17.1"
+  resolved "https://registry.yarnpkg.com/@qvac/bci-whispercpp/-/bci-whispercpp-0.17.1.tgz#d25c7f37de5571458728d2c50dca990ee3ee2237"
+  integrity sha512-FJNzn2qGJMW/6zxDZp5GgEgEQicSOIPxtbKFCwWRCB4N1KMqCQtDM0eDPcUFQ5D95C80phtSLl6BF5cMjLAv8Q==
   dependencies:
     "@qvac/error" "^0.1.0"
+    "@qvac/fabric" "^0.34.0"
     "@qvac/infer-base" "^0.8.0"
     "@qvac/logging" "^0.1.0"
     bare-fs "^4.5.1"
     bare-path "^3.0.0"
+  optionalDependencies:
+    "@qvac/fabric-darwin-arm64" "^0.34.0"
+    "@qvac/fabric-darwin-x64" "^0.34.0"
+    "@qvac/fabric-linux-arm64" "^0.34.0"
+    "@qvac/fabric-linux-x64" "^0.34.0"
+    "@qvac/fabric-win32-x64" "^0.34.0"
 
-"@qvac/classification-ggml@^0.36.0":
-  version "0.36.1"
-  resolved "https://registry.yarnpkg.com/@qvac/classification-ggml/-/classification-ggml-0.36.1.tgz#75f4eef892eb957b5a50b91fe3e1da5609a7c43b"
-  integrity sha512-2umQWF01CzwMjR8c0y5SRk7WMuLAXCypuxPrX/zzbKGr0nhcJ+ZvKNHbmd+qYGZl7UFYxQSEqeYzsw0aK3CajA==
+"@qvac/classification-ggml@^0.43.1":
+  version "0.43.1"
+  resolved "https://registry.yarnpkg.com/@qvac/classification-ggml/-/classification-ggml-0.43.1.tgz#4888e5535002ead27dabe1492a5525e914af6f6d"
+  integrity sha512-VXbYjcMusl9a/FwUqzDOfIiYAbLuHAwuXz77LW5B4wUu6I39ElO+nKecp4sx8TdK9MjHbUUVB5d8PaZhISgLQA==
   dependencies:
-    "@qvac/fabric" "^0.29.0"
+    "@qvac/fabric" "^0.34.0"
     "@qvac/infer-base" "^0.8.0"
     "@qvac/logging" "^0.1.0"
     bare-env "^3.0.0"
@@ -1350,11 +1359,11 @@
     bare-url "^2.1.6"
     brittle "^3.16.5"
   optionalDependencies:
-    "@qvac/fabric-darwin-arm64" "^0.29.0"
-    "@qvac/fabric-darwin-x64" "^0.29.0"
-    "@qvac/fabric-linux-arm64" "^0.29.0"
-    "@qvac/fabric-linux-x64" "^0.29.0"
-    "@qvac/fabric-win32-x64" "^0.29.0"
+    "@qvac/fabric-darwin-arm64" "^0.34.0"
+    "@qvac/fabric-darwin-x64" "^0.34.0"
+    "@qvac/fabric-linux-arm64" "^0.34.0"
+    "@qvac/fabric-linux-x64" "^0.34.0"
+    "@qvac/fabric-win32-x64" "^0.34.0"
 
 "@qvac/decoder-audio@^0.9.0":
   version "0.9.0"
@@ -1369,127 +1378,137 @@
     bare-path "^3.0.0"
     bare-url "^2.1.6"
 
-"@qvac/diffusion-cpp-darwin-arm64@0.35.1":
-  version "0.35.1"
-  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp-darwin-arm64/-/diffusion-cpp-darwin-arm64-0.35.1.tgz#5c25976ce2eeb550edf625891885e9c5ca6ad7dc"
-  integrity sha512-RFrbdbMRztrzf5CdcBFsm/AUsoPODbYOqxGzNurAQgwOJ9NnLf4wtqq63vlhtOKLHwUOzE/29b3MvGbeeIQCvw==
+"@qvac/diffusion-cpp-darwin-arm64@0.38.2":
+  version "0.38.2"
+  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp-darwin-arm64/-/diffusion-cpp-darwin-arm64-0.38.2.tgz#84e4d729a8b001986ac2e34c078ec6a60746c933"
+  integrity sha512-oIhnC29U/vkUoXLYwJt+lfUP5gVUoQ/K2ElGx8d15UGKKDRv/qisor0jPorksSfGqSalVffCzWr0rCsXPNM75g==
 
-"@qvac/diffusion-cpp-darwin-x64@0.35.1":
-  version "0.35.1"
-  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp-darwin-x64/-/diffusion-cpp-darwin-x64-0.35.1.tgz#f0a8c49ac398d6b1e08dae3c1da2472a1571419c"
-  integrity sha512-E3MLResrR8wViBh3eHv0nAm/Dn8Od8kT46ZguyMNj0mkZMy9o9PFP6taL1QezcvFsw4nkqaffd2lema9hdne7g==
+"@qvac/diffusion-cpp-darwin-x64@0.38.2":
+  version "0.38.2"
+  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp-darwin-x64/-/diffusion-cpp-darwin-x64-0.38.2.tgz#74cd07de8bbde40a804215ebced6c4b460e98a53"
+  integrity sha512-qHlCgPIegMVuX36gq/uhvz7n+mrKpfwAqLfHumu9e2zkf8EMPzRllz4C1Kwfldu2lOhWJF3rIX7Yk/OsrpVRfw==
 
-"@qvac/diffusion-cpp-linux-arm64@0.35.1":
-  version "0.35.1"
-  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp-linux-arm64/-/diffusion-cpp-linux-arm64-0.35.1.tgz#c3b78193d014a30d66a682d321a26077e5538d85"
-  integrity sha512-6MmTu7yWuLUwKqzRCnRZ5k+P0+hGUkMG/peoS6P+v5ocYr60VrFDQz2ZPiQ/zj9k8q15MNENl4zsvJWKXIXA8Q==
+"@qvac/diffusion-cpp-linux-arm64@0.38.2":
+  version "0.38.2"
+  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp-linux-arm64/-/diffusion-cpp-linux-arm64-0.38.2.tgz#48a5579dad413aa254fe41d940d8dcbb76e5f14a"
+  integrity sha512-nsT/jkgHK3B2gM6ScdZg1+GXxkxYUfX5WfEq+tBjbH0MTdU0+ILbbMDa5FP+RXvIPW6Iep8/gbESNXifw5rmQQ==
 
-"@qvac/diffusion-cpp-linux-x64@0.35.1":
-  version "0.35.1"
-  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp-linux-x64/-/diffusion-cpp-linux-x64-0.35.1.tgz#c7d1857aaf46fe5d544070003347cd7ac83ce291"
-  integrity sha512-4oty2fIF6Tjj2TcMyAVy5gybpBWFBJKYXrAG+/1MqdHU+cSOLWbXKDLoY2M5nWJJsul7bQcWT6IFaXoEiKCQGQ==
+"@qvac/diffusion-cpp-linux-x64@0.38.2":
+  version "0.38.2"
+  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp-linux-x64/-/diffusion-cpp-linux-x64-0.38.2.tgz#cfa7cd131bf0f0c1eead344c71250cb1fe030116"
+  integrity sha512-CQqTO2/oBG9Qdhun4gPjFH773VbaETJA3956CQ9Osdm+Ra7Gyh1btvbercBqS2ogrcNrnm2T3UcLn6SLFIzzNg==
 
-"@qvac/diffusion-cpp-win32-x64@0.35.1":
-  version "0.35.1"
-  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp-win32-x64/-/diffusion-cpp-win32-x64-0.35.1.tgz#ec6c52569bdb10c3b5ced3314d6a335459eaff8d"
-  integrity sha512-gqtW+Q81CFuwOQYA8XEg7EwvfGZXogZZu1dbb0uJtZUwZRAHuH2LD5xENj8pFkuEs+gIFYq1zYoZ/Nto5/jenQ==
+"@qvac/diffusion-cpp-win32-x64@0.38.2":
+  version "0.38.2"
+  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp-win32-x64/-/diffusion-cpp-win32-x64-0.38.2.tgz#103d472b16fb4e4c759d3beed4fadbfe7fbe4f13"
+  integrity sha512-isY90ZNdSCIEwYwtZL8bh4BTyAuAhrqBvKm3dkbol2wvtI3FUt0lT24AOeLV1kJkNNo6/nCnADSp5ukuuYtaRw==
 
-"@qvac/diffusion-cpp@^0.35.0":
-  version "0.35.1"
-  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp/-/diffusion-cpp-0.35.1.tgz#ff4675a42005f2202334e0bc7dad568455b44748"
-  integrity sha512-7WfaOgviAYIBxoUXlwr4eDwIx2vYK8M9+NtXFsJTz0zRIrHTb9yFlOH/QkS08s0jQEkJ9UyFgvIRSMlEx5Lvkw==
+"@qvac/diffusion-cpp@^0.38.0":
+  version "0.38.2"
+  resolved "https://registry.yarnpkg.com/@qvac/diffusion-cpp/-/diffusion-cpp-0.38.2.tgz#df9e4f35648c78e39322e3143cd02b2b5164531d"
+  integrity sha512-m9iJYgtgQoDjrw2OJUyLiydATFlSeOAQKOeGhjNA/HZ5mmJhxo7zjxmj8R0BFm/RkJAqvETpFKvcfKBFKuUTJw==
   dependencies:
+    "@qvac/infer-base" "^0.8.0"
+    "@qvac/logging" "^0.1.0"
+    bare-os "^3.7.1"
+    bare-path "^3.0.0"
+  optionalDependencies:
+    "@qvac/diffusion-cpp-darwin-arm64" "0.38.2"
+    "@qvac/diffusion-cpp-darwin-x64" "0.38.2"
+    "@qvac/diffusion-cpp-linux-arm64" "0.38.2"
+    "@qvac/diffusion-cpp-linux-x64" "0.38.2"
+    "@qvac/diffusion-cpp-win32-x64" "0.38.2"
+
+"@qvac/embed-llamacpp@^0.59.1":
+  version "0.59.1"
+  resolved "https://registry.yarnpkg.com/@qvac/embed-llamacpp/-/embed-llamacpp-0.59.1.tgz#38b90bd231432280cc778d1238ec10c772a0b998"
+  integrity sha512-5/IWJCSnEv78jdGtaatc36O3UTTXxKOvSaUGysJo/osh08RKHsNIsuV8JmuQAAEi6yWoHmoPa5MAN/j8DC6tGw==
+  dependencies:
+    "@qvac/fabric" "^0.34.0"
     "@qvac/infer-base" "^0.8.0"
     "@qvac/logging" "^0.1.0"
     bare-path "^3.0.0"
   optionalDependencies:
-    "@qvac/diffusion-cpp-darwin-arm64" "0.35.1"
-    "@qvac/diffusion-cpp-darwin-x64" "0.35.1"
-    "@qvac/diffusion-cpp-linux-arm64" "0.35.1"
-    "@qvac/diffusion-cpp-linux-x64" "0.35.1"
-    "@qvac/diffusion-cpp-win32-x64" "0.35.1"
-
-"@qvac/embed-llamacpp@^0.56.0":
-  version "0.56.1"
-  resolved "https://registry.yarnpkg.com/@qvac/embed-llamacpp/-/embed-llamacpp-0.56.1.tgz#6b8956d75293d07ea5447ad515b71742ddd43d69"
-  integrity sha512-GzL4VgH1awsFhGeHrexDEKuh682PRhw7BV9nVvZJOGc5XF4K1raaDuh+6moZLFgqshkggOtM4dBMhU2NDd6CRA==
-  dependencies:
-    "@qvac/fabric" "^0.29.0"
-    "@qvac/infer-base" "^0.8.0"
-    "@qvac/logging" "^0.1.0"
-    bare-path "^3.0.0"
-  optionalDependencies:
-    "@qvac/fabric-darwin-arm64" "^0.29.0"
-    "@qvac/fabric-darwin-x64" "^0.29.0"
-    "@qvac/fabric-linux-arm64" "^0.29.0"
-    "@qvac/fabric-linux-x64" "^0.29.0"
-    "@qvac/fabric-win32-x64" "^0.29.0"
+    "@qvac/fabric-darwin-arm64" "^0.34.0"
+    "@qvac/fabric-darwin-x64" "^0.34.0"
+    "@qvac/fabric-linux-arm64" "^0.34.0"
+    "@qvac/fabric-linux-x64" "^0.34.0"
+    "@qvac/fabric-win32-x64" "^0.34.0"
 
 "@qvac/error@^0.1.0", "@qvac/error@^0.1.1":
   version "0.1.1"
   resolved "https://registry.yarnpkg.com/@qvac/error/-/error-0.1.1.tgz#9472db16524d3b2b340452b0b4d9db06728eb1b6"
   integrity sha512-Xv7p1wnC/JmsKimGrkvXlcq+AHsG1r33f+uayANuEYe5ThFi+FR3txnN2UPjulwBdDorEnger9/+9ftShAFOAw==
 
-"@qvac/fabric-android-arm64@0.29.2":
-  version "0.29.2"
-  resolved "https://registry.yarnpkg.com/@qvac/fabric-android-arm64/-/fabric-android-arm64-0.29.2.tgz#a7168652d019a82a542c4602c6d53ee682ebf171"
-  integrity sha512-OwwNlfKo6Qoz3lELeTp5JyJw/Dpk/9qbkaQoWimuttXQfgg8HmAwxIMiXNwPF5aqpL8b3YZq357G0bMbfDaNxg==
+"@qvac/fabric-android-arm64@0.34.0":
+  version "0.34.0"
+  resolved "https://registry.yarnpkg.com/@qvac/fabric-android-arm64/-/fabric-android-arm64-0.34.0.tgz#c898c3ceb34ee4e52ae7fc05175d110601be7ed3"
+  integrity sha512-dF1bT0Y1Ev8nYeaXdyrgsaMpzbHj+BQgOZMHa2+M39jI2I/2B+aTsZu2QLRLl1s1aomrtL9Dn3ReWhEuakaSbg==
 
-"@qvac/fabric-darwin-arm64@0.29.2", "@qvac/fabric-darwin-arm64@^0.29.0":
-  version "0.29.2"
-  resolved "https://registry.yarnpkg.com/@qvac/fabric-darwin-arm64/-/fabric-darwin-arm64-0.29.2.tgz#cf34f8a8b95b6adb1f7cb348cf6ca737a5da9a12"
-  integrity sha512-WEGwRnJMn0bkek0mTO7UJ2urxojBy4ck8elxjQWzLKrHz+JsGMxH6pe8zYN7sr7deMkrix4Nr3qBqGIx11c+PQ==
+"@qvac/fabric-darwin-arm64@0.34.0", "@qvac/fabric-darwin-arm64@^0.34.0":
+  version "0.34.0"
+  resolved "https://registry.yarnpkg.com/@qvac/fabric-darwin-arm64/-/fabric-darwin-arm64-0.34.0.tgz#3e62d1132f6bdc3e5d15206fa22c89007980a45a"
+  integrity sha512-Jj8Ha6ExAaQCkVaV+Wb14VvPMtiRz+U0y6d5QU962XCgmALuIjZrYCh6TwRDEIO9ANufAhOd0ZQ+FlggOcpMLg==
 
-"@qvac/fabric-darwin-x64@0.29.2", "@qvac/fabric-darwin-x64@^0.29.0":
-  version "0.29.2"
-  resolved "https://registry.yarnpkg.com/@qvac/fabric-darwin-x64/-/fabric-darwin-x64-0.29.2.tgz#21d9fb7fd9f61bc2a225f1179dbfdedad3c96bac"
-  integrity sha512-rffy4AfWdCl9Of1EuAaX9M8NCxBc3XEKtuPLgACRfCvTRRtnF9X0uZ+lf3avZurKx8kE2fcQ3ifC7apxqdwM5A==
+"@qvac/fabric-darwin-x64@0.34.0", "@qvac/fabric-darwin-x64@^0.34.0":
+  version "0.34.0"
+  resolved "https://registry.yarnpkg.com/@qvac/fabric-darwin-x64/-/fabric-darwin-x64-0.34.0.tgz#4024a3e04b31c59e13ca190208b1d1e016b832a7"
+  integrity sha512-MaVdIieG2tGB6bLQBiA6r2tl0OiZjOyvlfg4+aZ0Vzxpn46puN9sIf4MosgbviB/emt5B9vzNSDH8K6+/cfXdA==
 
-"@qvac/fabric-ios@0.29.2":
-  version "0.29.2"
-  resolved "https://registry.yarnpkg.com/@qvac/fabric-ios/-/fabric-ios-0.29.2.tgz#ea10ac6c2f7efe7e13e821378b46a20ef4894f6d"
-  integrity sha512-rSg6Scy2aiAZpAGMBtsJ0538ZqGqP6qIBj0L5OSKT+uAyuBsaWrJf5pZGOELMM4pItU+b3cQW1Nb+YmZDhTN4g==
+"@qvac/fabric-ios@0.34.0":
+  version "0.34.0"
+  resolved "https://registry.yarnpkg.com/@qvac/fabric-ios/-/fabric-ios-0.34.0.tgz#67a8324e6a09e089ffea1f47389fbe73286a309a"
+  integrity sha512-o2wyaaKwl8tUJvBL2cPTbojaIp0M2IM3ptR7U61shZynB+l3R48ZKhwwiC6gi2CNBCHs/H7TdsQazazKLqGYnQ==
 
-"@qvac/fabric-linux-arm64@0.29.2", "@qvac/fabric-linux-arm64@^0.29.0":
-  version "0.29.2"
-  resolved "https://registry.yarnpkg.com/@qvac/fabric-linux-arm64/-/fabric-linux-arm64-0.29.2.tgz#65eac0ffc18d3caf5e627df255ca62e06d215784"
-  integrity sha512-TL442FKprLtRBko6uwABxjgZZ6+OPfuQFbLoBGeAYsUQWuwqF3WOVmCyKov/FYHnKDNshzAcbPo4Q7LfMJbDuA==
+"@qvac/fabric-linux-arm64@0.34.0", "@qvac/fabric-linux-arm64@^0.34.0":
+  version "0.34.0"
+  resolved "https://registry.yarnpkg.com/@qvac/fabric-linux-arm64/-/fabric-linux-arm64-0.34.0.tgz#25975487149be4aea641f36d25c8227e553a4b26"
+  integrity sha512-TFF40l2mX+BA7Mi6TUdNqzGt2bUhfs1Xxu/PDaYVzYCdfZhI/wVUWbQC+DbZ3J0uTqFjem5wo6PgjoBbOf9isw==
 
-"@qvac/fabric-linux-x64@0.29.2", "@qvac/fabric-linux-x64@^0.29.0":
-  version "0.29.2"
-  resolved "https://registry.yarnpkg.com/@qvac/fabric-linux-x64/-/fabric-linux-x64-0.29.2.tgz#178b88086590aa7c1c2d0ff9ec36efc70b356840"
-  integrity sha512-QPvqe1i2cPIpUDCX31SZii+lo9UJOvTRG9UP+m0ID4pCGkc8pxOLTHhKkuuay7Zgl4XuE/xDuaIrV0PzoFQikg==
-
-"@qvac/fabric-win32-x64@0.29.2", "@qvac/fabric-win32-x64@^0.29.0":
-  version "0.29.2"
-  resolved "https://registry.yarnpkg.com/@qvac/fabric-win32-x64/-/fabric-win32-x64-0.29.2.tgz#fa65f843d2954038599c343b5953781627818dfd"
-  integrity sha512-rEL+amoG2Fho/F334R0amQkd65g+SO3URaSPyUN1Q70+g1I84fKJxADa/QVmlTz+5g5OzsrXjF9jvmSkJmEz2A==
-
-"@qvac/fabric@^0.29.0":
-  version "0.29.2"
-  resolved "https://registry.yarnpkg.com/@qvac/fabric/-/fabric-0.29.2.tgz#07cef7aa4e3aa040b9b7740477b451a51621b204"
-  integrity sha512-5ZC9vXSieTVU1IjKjZ/QLSOsZ8PP3TE1fWsWgz+NgD9WlSEG2VJTkryBw4Ql/hJBSPkQjooLa52D3DUi55m8rQ==
-  optionalDependencies:
-    "@qvac/fabric-darwin-arm64" "0.29.2"
-    "@qvac/fabric-darwin-x64" "0.29.2"
-    "@qvac/fabric-linux-arm64" "0.29.2"
-    "@qvac/fabric-linux-x64" "0.29.2"
-    "@qvac/fabric-win32-x64" "0.29.2"
-
-"@qvac/ggml-rpc-server@^0.9.0":
-  version "0.9.1"
-  resolved "https://registry.yarnpkg.com/@qvac/ggml-rpc-server/-/ggml-rpc-server-0.9.1.tgz#b89da8b6762b6ac7608e50ce38c9d66fcb3b8534"
-  integrity sha512-UJZcW8aLb14ZCLDiygAeSeVBpMYuJ//2fQy4IYzmBF4NPcaSTtNuy0hwmk/svYfj+RkhR4bHHOGRKLU/J7jF8A==
+"@qvac/fabric-linux-x64-cuda@0.34.0":
+  version "0.34.0"
+  resolved "https://registry.yarnpkg.com/@qvac/fabric-linux-x64-cuda/-/fabric-linux-x64-cuda-0.34.0.tgz#386bc4f72f63902a52a67af34cfd070153c9cd82"
+  integrity sha512-2fkrZAht0zyWuDGnT3cVfVQuSQrHFttI61yYBpXzoMJeb8zvGP1gApJKbi4e07aE1RH4m06Z3dFTTSiCn7x7Bg==
   dependencies:
-    "@qvac/fabric" "^0.29.0"
+    "@qvac/fabric-linux-x64" "0.34.0"
+
+"@qvac/fabric-linux-x64@0.34.0", "@qvac/fabric-linux-x64@^0.34.0":
+  version "0.34.0"
+  resolved "https://registry.yarnpkg.com/@qvac/fabric-linux-x64/-/fabric-linux-x64-0.34.0.tgz#b3bfe2d3a3096a449468a8a48b51318ad4392618"
+  integrity sha512-MmhOyNiU5X8hTuqfN5dwGyumBGWv52dZOeJ1FByDwH7lFhjjsQSdn8SodCB+CQjIHtGHHpdXVWTZSN0wFe2q2g==
+  dependencies:
+    "@qvac/fabric-linux-x64-cuda" "0.34.0"
+
+"@qvac/fabric-win32-x64@0.34.0", "@qvac/fabric-win32-x64@^0.34.0":
+  version "0.34.0"
+  resolved "https://registry.yarnpkg.com/@qvac/fabric-win32-x64/-/fabric-win32-x64-0.34.0.tgz#faca30133598b588517adccfee5775716e80423e"
+  integrity sha512-LBTOdq0AJLhRMoYMU3fjXpaGCFqr0nSGdEHl1vSsy7ljFkTKkRZ8p/goOskuoIX5Jo+ZBs0jqIIYbjxotZqj+Q==
+
+"@qvac/fabric@^0.34.0":
+  version "0.34.0"
+  resolved "https://registry.yarnpkg.com/@qvac/fabric/-/fabric-0.34.0.tgz#193d61b2272835c886f5dc330889435dffb89cf4"
+  integrity sha512-RckdE8EZZ5rMtbtdCm4PoYpM/TlN0kfm5DmnafpC+5eOzDZXwXp9VBOJOyMvOnJRjl/HNSX6vHOhr4D1sZxsXg==
+  optionalDependencies:
+    "@qvac/fabric-darwin-arm64" "0.34.0"
+    "@qvac/fabric-darwin-x64" "0.34.0"
+    "@qvac/fabric-linux-arm64" "0.34.0"
+    "@qvac/fabric-linux-x64" "0.34.0"
+    "@qvac/fabric-win32-x64" "0.34.0"
+
+"@qvac/ggml-rpc-server@^0.12.1":
+  version "0.12.1"
+  resolved "https://registry.yarnpkg.com/@qvac/ggml-rpc-server/-/ggml-rpc-server-0.12.1.tgz#4c5586e7d0cbbb0b3e74e00fa70a8e1c11c57b3a"
+  integrity sha512-okaH7qhH3FWXkbxTN2J0Io2GUoreHfDqmjPAJytuUQ+1VL+S/u316zaCZjKrLpaIMHG0fp7FmNPJ9aiMDHcdOQ==
+  dependencies:
+    "@qvac/fabric" "^0.34.0"
     bare-net "^2.3.2"
     bare-path "^3.0.0"
   optionalDependencies:
-    "@qvac/fabric-darwin-arm64" "^0.29.0"
-    "@qvac/fabric-darwin-x64" "^0.29.0"
-    "@qvac/fabric-linux-arm64" "^0.29.0"
-    "@qvac/fabric-linux-x64" "^0.29.0"
-    "@qvac/fabric-win32-x64" "^0.29.0"
+    "@qvac/fabric-darwin-arm64" "^0.34.0"
+    "@qvac/fabric-darwin-x64" "^0.34.0"
+    "@qvac/fabric-linux-arm64" "^0.34.0"
+    "@qvac/fabric-linux-x64" "^0.34.0"
+    "@qvac/fabric-win32-x64" "^0.34.0"
 
 "@qvac/infer-base@^0.8.0":
   version "0.8.0"
@@ -1500,14 +1519,13 @@
     bare-events "^2.9.1"
     bare-os "^3.2.0"
 
-"@qvac/inference@^0.24.0":
-  version "0.24.0"
-  resolved "https://registry.yarnpkg.com/@qvac/inference/-/inference-0.24.0.tgz#897f8e2ad8ae672adfc00f415cf2b3dab7957d29"
-  integrity sha512-HHVIlfxwswTOpWAwRkRZexRkv4g/qQTSQtQKMAiZvqYpB3HF8R8IGfdUk1TBsgj7SvUxsu1Gko7jxDtAbiiGjQ==
+"@qvac/inference@^0.25.1":
+  version "0.25.1"
+  resolved "https://registry.yarnpkg.com/@qvac/inference/-/inference-0.25.1.tgz#cd5a6935d939e250afeaa02cdcab5e4a294ad200"
+  integrity sha512-O+0Zz1Bky+2jWdGLNNyFY/izvt0/mdc5+tIxf2lQIG8oAXZr4PnVp69a9cZB17huqODqZFGRRdQlGQ0886GlKA==
   dependencies:
     "@qvac/error" "^0.1.1"
     "@qvac/logging" "^0.1.1"
-    "@qvac/rag" "^0.9.0"
     "@qvac/registry-client" "^0.8.0"
     bare-abort-controller "^1.1.2"
     bare-buffer "^3.6.2"
@@ -1517,7 +1535,7 @@
     bare-fs "^4.8.4"
     bare-gpu-info "^0.1.3"
     bare-http1 "^4.6.2"
-    bare-https "^3.0.0"
+    bare-https "^4.0.0"
     bare-net "^2.3.2"
     bare-os "^3.9.3"
     bare-path "^3.1.1"
@@ -1526,10 +1544,11 @@
     bare-zlib "^1.4.0"
     compact-encoding "^3.3.0"
     corestore "^7.11.0"
-    fast-safe-stringify "2.1.1"
+    fast-safe-stringify "^2.1.1"
     fs-native-extensions "^1.5.0"
     hyperdrive "^13.3.3"
     hyperswarm "^4.17.0"
+    jsonrepair "^3.15.0"
     semver "^7.8.5"
     tar-stream "^3.2.0"
     which-runtime "^1.2.1"
@@ -1542,22 +1561,22 @@
   dependencies:
     tinyld "1.3.4"
 
-"@qvac/llm-llamacpp@^0.70.0":
-  version "0.70.1"
-  resolved "https://registry.yarnpkg.com/@qvac/llm-llamacpp/-/llm-llamacpp-0.70.1.tgz#109c65cf511a8c38787bb6edb5b1bc35d57a3366"
-  integrity sha512-eXyhJqN/WCpPIsLWvF+d7MWtnxRRPNfEGs5GHt00qFBIpPoDX3PHObJwzVKVsDLDmEXb3Gsp+gkDnXIx9+PVog==
+"@qvac/llm-llamacpp@^0.74.1":
+  version "0.74.1"
+  resolved "https://registry.yarnpkg.com/@qvac/llm-llamacpp/-/llm-llamacpp-0.74.1.tgz#5d3cbb8fdacc4b88543e9750276b7dd0f806acfc"
+  integrity sha512-d7UnyaXHh/nf+WPwkZjASZB0pNcqbtqa3ZIJe2yWN2MyrFN4dz7lZZJERoe4WfaJaDcO8nvSMMtY+dtVmoa3lQ==
   dependencies:
-    "@qvac/fabric" "^0.29.0"
+    "@qvac/fabric" "^0.34.0"
     "@qvac/infer-base" "^0.8.0"
     "@qvac/logging" "^0.1.0"
     bare-fs "^4.5.1"
     bare-path "^3.0.0"
   optionalDependencies:
-    "@qvac/fabric-darwin-arm64" "^0.29.0"
-    "@qvac/fabric-darwin-x64" "^0.29.0"
-    "@qvac/fabric-linux-arm64" "^0.29.0"
-    "@qvac/fabric-linux-x64" "^0.29.0"
-    "@qvac/fabric-win32-x64" "^0.29.0"
+    "@qvac/fabric-darwin-arm64" "^0.34.0"
+    "@qvac/fabric-darwin-x64" "^0.34.0"
+    "@qvac/fabric-linux-arm64" "^0.34.0"
+    "@qvac/fabric-linux-x64" "^0.34.0"
+    "@qvac/fabric-win32-x64" "^0.34.0"
 
 "@qvac/logging@^0.1.0", "@qvac/logging@^0.1.1":
   version "0.1.1"
@@ -1566,13 +1585,13 @@
   dependencies:
     bare-env "^3.0.0"
 
-"@qvac/ocr-ggml@^0.33.0":
-  version "0.33.1"
-  resolved "https://registry.yarnpkg.com/@qvac/ocr-ggml/-/ocr-ggml-0.33.1.tgz#a928a7a498a380dd4aedae17f7a989764876b2eb"
-  integrity sha512-NzPGs9qR4G4MDvXZMegDBaTtG8X1oSJAymFYvlfN9bTjLFZXMAxOs9Xxvvd7C6S+iO+MNinyortO4NgHvKwCbQ==
+"@qvac/ocr-ggml@^0.36.1":
+  version "0.36.1"
+  resolved "https://registry.yarnpkg.com/@qvac/ocr-ggml/-/ocr-ggml-0.36.1.tgz#82f5f86e759a576acb2bc3910db977b68e39635d"
+  integrity sha512-ZlHIfZIxlCpJ0nysjYjF8VV3A+Wql1O3eNxo/aGPZWRBHoARuNnqgg4F2McVoJXHJDvMDrTL21+GQXdixgL5ng==
   dependencies:
     "@qvac/error" "^0.1.0"
-    "@qvac/fabric" "^0.29.0"
+    "@qvac/fabric" "^0.34.0"
     "@qvac/infer-base" "^0.8.0"
     "@qvac/logging" "^0.1.0"
     bare-fetch "^3.0.1"
@@ -1583,30 +1602,11 @@
     bare-url "^2.1.6"
     brittle "^3.4.0"
   optionalDependencies:
-    "@qvac/fabric-darwin-arm64" "^0.29.0"
-    "@qvac/fabric-darwin-x64" "^0.29.0"
-    "@qvac/fabric-linux-arm64" "^0.29.0"
-    "@qvac/fabric-linux-x64" "^0.29.0"
-    "@qvac/fabric-win32-x64" "^0.29.0"
-
-"@qvac/rag@^0.9.0":
-  version "0.9.0"
-  resolved "https://registry.yarnpkg.com/@qvac/rag/-/rag-0.9.0.tgz#3d053934e6f9f3825dee519e1e91ae75f1a76032"
-  integrity sha512-cjoYirg2jDcx6Gi7bxekXJJnm9iblWs9D5lFj+T3Icobr5TcNH8/p/1L5fgYs4Xeii4S8teqinN/w+eRSx8pYg==
-  dependencies:
-    "@qvac/error" "^0.1.1"
-    "@qvac/logging" "^0.1.1"
-    "@qvac/response" "^0.1.2"
-    bare-crypto "^1.13.4"
-    bare-fetch "^3.0.1"
-    bare-fs "^4.7.0"
-    bare-path "^3.0.0"
-    hyperdb "^6.7.0"
-    hyperdht "^6.23.0"
-    hyperschema "^1.13.0"
-    llm-splitter "^0.2.0"
-    ready-resource "^1.1.2"
-    zod "^4.1.13"
+    "@qvac/fabric-darwin-arm64" "^0.34.0"
+    "@qvac/fabric-darwin-x64" "^0.34.0"
+    "@qvac/fabric-linux-arm64" "^0.34.0"
+    "@qvac/fabric-linux-x64" "^0.34.0"
+    "@qvac/fabric-win32-x64" "^0.34.0"
 
 "@qvac/registry-client@^0.8.0":
   version "0.8.0"
@@ -1640,58 +1640,51 @@
     hyperschema "^1.13.0"
     ready-resource "^1.2.0"
 
-"@qvac/response@^0.1.2":
-  version "0.1.2"
-  resolved "https://registry.yarnpkg.com/@qvac/response/-/response-0.1.2.tgz#94e8bc338f4dbeb323cf89937933a97866b13cc4"
-  integrity sha512-xWAsUyxOd7kqOayjFwUGOGiWlwQ8z6bzy5lOTUdI3uHGCAbdsqUMivpMymktd3ub+ZvF7F/iCM4dxdDCTISSdA==
+"@qvac/sdk@0.25.1":
+  version "0.25.1"
+  resolved "https://registry.yarnpkg.com/@qvac/sdk/-/sdk-0.25.1.tgz#80b30c474784f582e6ae1d630f461ac85cfe9606"
+  integrity sha512-Jeyt9zPfW86d1kKKlJrZOQjgUMdwj/rhLSHFrtnJ5r4zx2S9xCz1qPQExiod+WJFshK3Dg0uIP+lXSXPib9KIg==
   dependencies:
-    bare-events "2.4.2"
-
-"@qvac/sdk@0.24.0":
-  version "0.24.0"
-  resolved "https://registry.yarnpkg.com/@qvac/sdk/-/sdk-0.24.0.tgz#f6755afaff895ca682e6b66429fc0d0f36c2f35b"
-  integrity sha512-RQXF2H44DUF2hx+LyokHj8jY3PUxPyqYhrqgnHQ8qZXO12PDRXarnUsUeVqL36vCiXho13/rhlwVhk0hWsejMA==
-  dependencies:
-    "@qvac/asr-ggml" "^0.12.0"
-    "@qvac/audiogen-ggml" "^0.10.1"
-    "@qvac/bci-whispercpp" "^0.15.0"
-    "@qvac/classification-ggml" "^0.36.0"
+    "@qvac/asr-ggml" "^0.14.1"
+    "@qvac/audiogen-ggml" "^0.12.1"
+    "@qvac/bci-whispercpp" "^0.17.1"
+    "@qvac/classification-ggml" "^0.43.1"
     "@qvac/decoder-audio" "^0.9.0"
-    "@qvac/diffusion-cpp" "^0.35.0"
-    "@qvac/embed-llamacpp" "^0.56.0"
+    "@qvac/diffusion-cpp" "^0.38.0"
+    "@qvac/embed-llamacpp" "^0.59.1"
     "@qvac/error" "^0.1.1"
-    "@qvac/ggml-rpc-server" "^0.9.0"
-    "@qvac/inference" "^0.24.0"
+    "@qvac/ggml-rpc-server" "^0.12.1"
+    "@qvac/inference" "^0.25.1"
     "@qvac/langdetect-text" "^0.1.2"
-    "@qvac/llm-llamacpp" "^0.70.0"
+    "@qvac/llm-llamacpp" "^0.74.1"
     "@qvac/logging" "^0.1.0"
-    "@qvac/ocr-ggml" "^0.33.0"
-    "@qvac/translation-nmtcpp" "^0.25.0"
-    "@qvac/tts-ggml" "^0.15.0"
-    "@qvac/turbovec-ggml" "^0.5.0"
-    "@qvac/vla-ggml" "^0.36.0"
+    "@qvac/ocr-ggml" "^0.36.1"
+    "@qvac/translation-nmtcpp" "^0.28.1"
+    "@qvac/tts-ggml" "^0.17.2"
+    "@qvac/turbovec-ggml" "^0.8.1"
+    "@qvac/vla-ggml" "^0.39.1"
     bare-abort-controller "^1.0.0"
     bare-buffer "^3.4.2"
     bare-bundle "^1.11.0"
     bare-cpu-info "^0.1.1"
     bare-crypto "^1.15.0"
-    bare-events "2.9.1"
+    bare-events "^2.9.1"
     bare-fs "^4.8.4"
     bare-gpu-info "^0.1.3"
     bare-os "^3.6.2"
     bare-path "^3.0.1"
-    bare-rpc "^2.0.0"
+    bare-rpc "^2.1.0"
     bare-sidecar "^0.5.15"
     bare-stow "0.3.6"
     bare-stow-host "^0.2.0"
     bare-stow-runtime "^0.1.1"
-    bare-stow-target-react-native "^0.3.0"
-    bare-stream "2.13.3"
+    bare-stow-target-react-native "0.3.0"
+    bare-stream "^2.13.3"
     bare-type "1.4.0"
     bare-url "^2.4.3"
     bare-zlib "^1.3.1"
     corestore "^7.4.5"
-    fast-safe-stringify "2.1.1"
+    fast-safe-stringify "^2.1.1"
     hyperdrive "^13.0.1"
     hyperswarm "^4.14.0"
     semver "^7.8.0"
@@ -1699,13 +1692,13 @@
     which-runtime "^1.3.2"
     zod "4.6.5"
 
-"@qvac/translation-nmtcpp@^0.25.0":
-  version "0.25.1"
-  resolved "https://registry.yarnpkg.com/@qvac/translation-nmtcpp/-/translation-nmtcpp-0.25.1.tgz#b3f936774f211a303e9500edf01b264afb2551ed"
-  integrity sha512-YuNpZeEibVhuQpgomshEBFbiLjohpgRLYFrxWEj8ZT2MwOcwADDvP6I6eXneZPdzdvEknwVdZLQO7/dZM36fXA==
+"@qvac/translation-nmtcpp@^0.28.1":
+  version "0.28.1"
+  resolved "https://registry.yarnpkg.com/@qvac/translation-nmtcpp/-/translation-nmtcpp-0.28.1.tgz#8ec95d2c90f2a579f186f208d907ac754367d942"
+  integrity sha512-Dj8gf3twCjwD3R3n8mZV5B5muATjnzZKcdYYwDTTDtQ4YKEsp2NCrqUIYiD6bb9ilBeR+p/E8YTfPRHgxagE0g==
   dependencies:
     "@qvac/error" "^0.1.0"
-    "@qvac/fabric" "^0.29.0"
+    "@qvac/fabric" "^0.34.0"
     "@qvac/infer-base" "^0.8.0"
     "@qvac/logging" "^0.1.0"
     bare-fs "^4.5.1"
@@ -1714,90 +1707,91 @@
     bare-process "^4.2.2"
     bare-url "^2.1.6"
   optionalDependencies:
-    "@qvac/fabric-darwin-arm64" "^0.29.0"
-    "@qvac/fabric-darwin-x64" "^0.29.0"
-    "@qvac/fabric-linux-arm64" "^0.29.0"
-    "@qvac/fabric-linux-x64" "^0.29.0"
-    "@qvac/fabric-win32-x64" "^0.29.0"
+    "@qvac/fabric-darwin-arm64" "^0.34.0"
+    "@qvac/fabric-darwin-x64" "^0.34.0"
+    "@qvac/fabric-linux-arm64" "^0.34.0"
+    "@qvac/fabric-linux-x64" "^0.34.0"
+    "@qvac/fabric-win32-x64" "^0.34.0"
 
-"@qvac/tts-ggml-darwin-arm64@0.15.1":
-  version "0.15.1"
-  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml-darwin-arm64/-/tts-ggml-darwin-arm64-0.15.1.tgz#6eacc3aa294b34fa17654ba44ffd231b10e65636"
-  integrity sha512-uJYHCD1IjceVDNNqGFUbxBY9mcYOMpUCHdEGxKcon+3yWH5ZEDzFRe82TAeGl5xwP1NIHr5i8NEYGTyEdgkx0Q==
+"@qvac/tts-ggml-darwin-arm64@0.17.2":
+  version "0.17.2"
+  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml-darwin-arm64/-/tts-ggml-darwin-arm64-0.17.2.tgz#6e15393a654952a68561a811c289cffab58263b9"
+  integrity sha512-q9oHJZMqHsiBCT7y/KZZTW/lNWIkCWs2RNm6sVp767FBxWBzFyRrQeWjvwjFuMiNpMKgKnICI55oRMcg+I7JAQ==
 
-"@qvac/tts-ggml-darwin-x64@0.15.1":
-  version "0.15.1"
-  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml-darwin-x64/-/tts-ggml-darwin-x64-0.15.1.tgz#fb8aca4939343451b05894f47804f8318c414fc6"
-  integrity sha512-nbouHPXyWkUgJT9X3pB1An9V6m6nTlseStJZFQFSX2t7EhggVGv0dYa6KFqj8Qrq2Z7B9jZdmPSKwzfGmJspsQ==
+"@qvac/tts-ggml-darwin-x64@0.17.2":
+  version "0.17.2"
+  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml-darwin-x64/-/tts-ggml-darwin-x64-0.17.2.tgz#622e53a305d91a9074326775f4c06c05a916e303"
+  integrity sha512-OwVCKIlMhWqAscwTv3X3QyuoaY+/pzyqHruSANsquWBE7kxE8pJC0EHyTkJI7BANW/Jg2NZ/t6GKWtoqqrR6wQ==
 
-"@qvac/tts-ggml-linux-arm64@0.15.1":
-  version "0.15.1"
-  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml-linux-arm64/-/tts-ggml-linux-arm64-0.15.1.tgz#9fe0dc5bc6ed30c3ec69b291321d7637102d904a"
-  integrity sha512-1vXf690kNLuVUqNAgaZgo5Evd+Eb5OND5deqrePTkwCXUsppzUELbkV2p+td1GJ6j77Jbm1H6OsNPKfQgiw2Vw==
+"@qvac/tts-ggml-linux-arm64@0.17.2":
+  version "0.17.2"
+  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml-linux-arm64/-/tts-ggml-linux-arm64-0.17.2.tgz#cdbd3d01e73214831f32614c21ec133586346314"
+  integrity sha512-aCwBBsZxfsfh262wcJvMbC7qmAh/NFv0aMRlus1k92gPXmafGGWdObC466HDj64/Cqn6DT6jXzTqOdCTYe4IOg==
 
-"@qvac/tts-ggml-linux-x64@0.15.1":
-  version "0.15.1"
-  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml-linux-x64/-/tts-ggml-linux-x64-0.15.1.tgz#ad5f96725ae4f79dc9f1685d51ee3409d5f43ff8"
-  integrity sha512-PunHDey9UcQZUsxYvAvkzHrubv8fmFdFY9ZgfK0UCsM+OxDT/60Bs+ZMEgTi4Vi4lpTGwK4vXDqKIqEPPp+UbQ==
+"@qvac/tts-ggml-linux-x64@0.17.2":
+  version "0.17.2"
+  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml-linux-x64/-/tts-ggml-linux-x64-0.17.2.tgz#97d6cf8c501de1a3ef7ed89622650bf5840896f4"
+  integrity sha512-ejXX863oWIvZNK0l5APd2koF7ODsXKdkLRO24utSYB9FgOf1FTCzwVYWUekjWyVQcyZEz2WD4K6Wk6iJdzsexg==
 
-"@qvac/tts-ggml-win32-x64@0.15.1":
-  version "0.15.1"
-  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml-win32-x64/-/tts-ggml-win32-x64-0.15.1.tgz#147485e283517810bf0f1040ec404c02f8643e82"
-  integrity sha512-gs32jar3O/htabC3UEKweG7PHyNPNmWcrXl/BfcV0yFl3WteAecsa8YcoGTBwZjupVveXpBMAC+08aZ2nKOeEQ==
+"@qvac/tts-ggml-win32-x64@0.17.2":
+  version "0.17.2"
+  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml-win32-x64/-/tts-ggml-win32-x64-0.17.2.tgz#e893e0c7ed9b0aed0ba1975117ab8a1dabdcf421"
+  integrity sha512-M/qS6CuxswMdEcGSw7goIWpk0JDyz6zWGfU/RWPdzxNRhm6VNpplIs9BS26fX5hGmIgh25n2b+MVztvW7CUCkQ==
 
-"@qvac/tts-ggml@^0.15.0":
-  version "0.15.1"
-  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml/-/tts-ggml-0.15.1.tgz#0251ab8c5ce63ec34cc6518ba1ba5ffe3f14eb61"
-  integrity sha512-7Jy4bR3mBbUEHqOjhK9n4wnMDkW40ErT2ayBMcldQ/PGneVTIAZAUZNrRaZ0VbRz+NWYNU7Swhz3RfW72baN3w==
+"@qvac/tts-ggml@^0.17.2":
+  version "0.17.2"
+  resolved "https://registry.yarnpkg.com/@qvac/tts-ggml/-/tts-ggml-0.17.2.tgz#35b02e6b7d276e60715c925974b09a65b7add419"
+  integrity sha512-5Fl8+7Jy0qcN/uHCDJvOA3eMy5sKzVjsnc2xfxf4j8LfZAKqu4ebLpkb+yBj8RPxniiKFKLQjUUm8Poxo4nzXw==
   dependencies:
     "@qvac/error" "^0.1.0"
+    "@qvac/fabric" "^0.34.0"
     "@qvac/infer-base" "^0.8.0"
     "@qvac/langdetect-text" "^0.1.2"
     "@qvac/logging" "^0.1.0"
     bare-fs "^4.5.6"
-    bare-https "^3.0.0"
+    bare-https "^4.0.0"
     bare-os "^3.8.0"
     bare-path "^3.0.0"
     bare-process "^4.2.2"
     bare-stream "^2.7.0"
     bare-url "^2.4.3"
   optionalDependencies:
-    "@qvac/tts-ggml-darwin-arm64" "0.15.1"
-    "@qvac/tts-ggml-darwin-x64" "0.15.1"
-    "@qvac/tts-ggml-linux-arm64" "0.15.1"
-    "@qvac/tts-ggml-linux-x64" "0.15.1"
-    "@qvac/tts-ggml-win32-x64" "0.15.1"
+    "@qvac/tts-ggml-darwin-arm64" "0.17.2"
+    "@qvac/tts-ggml-darwin-x64" "0.17.2"
+    "@qvac/tts-ggml-linux-arm64" "0.17.2"
+    "@qvac/tts-ggml-linux-x64" "0.17.2"
+    "@qvac/tts-ggml-win32-x64" "0.17.2"
 
-"@qvac/turbovec-ggml@^0.5.0":
-  version "0.5.1"
-  resolved "https://registry.yarnpkg.com/@qvac/turbovec-ggml/-/turbovec-ggml-0.5.1.tgz#54fc44702c486d435b6d2db201f579eee43efb13"
-  integrity sha512-wHCkRA6bltnSNzx4NGflC+XULTT5KqSFKnfzgmDvGNj91o2k5NR/TNW767O/b4pKu17uoLvJBcSVZcUSxZcBQg==
+"@qvac/turbovec-ggml@^0.8.1":
+  version "0.8.1"
+  resolved "https://registry.yarnpkg.com/@qvac/turbovec-ggml/-/turbovec-ggml-0.8.1.tgz#5ced9e9b5146ae9c50a5ac06cad7477e0b93b779"
+  integrity sha512-9XdYgpqT52cbcVf8MO2H1Lr5MuRk8VXJK7bwHuYPtWQtw6oPEYXX4VH7voibWkT9SODQTMQ6OWzSOmj2PqleRQ==
   dependencies:
-    "@qvac/fabric" "^0.29.0"
+    "@qvac/fabric" "^0.34.0"
   optionalDependencies:
-    "@qvac/fabric-darwin-arm64" "^0.29.0"
-    "@qvac/fabric-darwin-x64" "^0.29.0"
-    "@qvac/fabric-linux-arm64" "^0.29.0"
-    "@qvac/fabric-linux-x64" "^0.29.0"
-    "@qvac/fabric-win32-x64" "^0.29.0"
+    "@qvac/fabric-darwin-arm64" "^0.34.0"
+    "@qvac/fabric-darwin-x64" "^0.34.0"
+    "@qvac/fabric-linux-arm64" "^0.34.0"
+    "@qvac/fabric-linux-x64" "^0.34.0"
+    "@qvac/fabric-win32-x64" "^0.34.0"
 
-"@qvac/vla-ggml@^0.36.0":
-  version "0.36.1"
-  resolved "https://registry.yarnpkg.com/@qvac/vla-ggml/-/vla-ggml-0.36.1.tgz#2de53b7645d4de2b90636164d6d989e143f126b3"
-  integrity sha512-xDgXM4LaThxkuFmo6aStH90QWXGDtRbtXSCe/s14OIGKaY45XkWlUUPNql0EM+n7GHB/d5fBLQXNBI6v4RIqWg==
+"@qvac/vla-ggml@^0.39.1":
+  version "0.39.1"
+  resolved "https://registry.yarnpkg.com/@qvac/vla-ggml/-/vla-ggml-0.39.1.tgz#6422bf2debbadd777e8f46d3dc676d06d13d9fee"
+  integrity sha512-VpwY0yKRw6+kBqeBxjOwDaqVdjVmKrUXl9JKw15Wq9M36NK8c6Hehf1QPUf1evuNV0X3j99DmQPgyf/UyKyTmA==
   dependencies:
     "@qvac/error" "^0.1.0"
-    "@qvac/fabric" "^0.29.0"
+    "@qvac/fabric" "^0.34.0"
     "@qvac/infer-base" "^0.8.0"
     "@qvac/logging" "^0.1.0"
     bare-fs "^4.5.1"
     bare-path "^3.0.0"
   optionalDependencies:
-    "@qvac/fabric-darwin-arm64" "^0.29.0"
-    "@qvac/fabric-darwin-x64" "^0.29.0"
-    "@qvac/fabric-linux-arm64" "^0.29.0"
-    "@qvac/fabric-linux-x64" "^0.29.0"
-    "@qvac/fabric-win32-x64" "^0.29.0"
+    "@qvac/fabric-darwin-arm64" "^0.34.0"
+    "@qvac/fabric-darwin-x64" "^0.34.0"
+    "@qvac/fabric-linux-arm64" "^0.34.0"
+    "@qvac/fabric-linux-x64" "^0.34.0"
+    "@qvac/fabric-win32-x64" "^0.34.0"
 
 "@react-native-async-storage/async-storage@2.2.0":
   version "2.2.0"
@@ -2259,7 +2253,7 @@ bare-cpu-info@^0.1.1:
   resolved "https://registry.yarnpkg.com/bare-cpu-info/-/bare-cpu-info-0.1.1.tgz#5fe59124d605cedb1fc5a7fc78788aa1079f4977"
   integrity sha512-IeOV9Dq2O9EmcHx5tv+2tfkGS5l4hcK9LL6p8EFc3CHNQ3xK3/hJn2T43YNxqTQn/38FkPJACfRybZqAMS1pJw==
 
-bare-crypto@^1.13.4, bare-crypto@^1.15.0, bare-crypto@^1.15.3, bare-crypto@^1.2.0:
+bare-crypto@^1.15.0, bare-crypto@^1.15.3, bare-crypto@^1.2.0:
   version "1.15.4"
   resolved "https://registry.yarnpkg.com/bare-crypto/-/bare-crypto-1.15.4.tgz#49e18fae92af028aa8976564b792b5bf2ee48bc6"
   integrity sha512-4luuiLnxIJvM7ZyyW6pXbaaGoQDZcIkfcVZrPzJ3oIpdi2UIP37dROmzBWqI2lnrzfKoQlKWM8ryHmyG2svViw==
@@ -2290,16 +2284,6 @@ bare-env@^3.0.0, bare-env@^3.0.1:
   integrity sha512-BdoLvnzaWR0YyyJreEx4zG2Od0AC/s9JSZ+EXyMZKunpn8zEgR/dGv37hdFUaY1bjDkcRKvcKkFyJIwlJ0CaYA==
   dependencies:
     bare-os "^3.0.1"
-
-bare-events@2.4.2:
-  version "2.4.2"
-  resolved "https://registry.yarnpkg.com/bare-events/-/bare-events-2.4.2.tgz#3140cca7a0e11d49b3edc5041ab560659fd8e1f8"
-  integrity sha512-qMKFd2qG/36aA4GwvKq8MxnPgCQAmBWmSyLWsJcbn8v03wvIPQ/hG1Ms8bPzndZxMDoHpxez5VOS+gC9Yi24/Q==
-
-bare-events@2.9.1:
-  version "2.9.1"
-  resolved "https://registry.yarnpkg.com/bare-events/-/bare-events-2.9.1.tgz#5c86616966343bcb03a1b3155feab253eadbf349"
-  integrity sha512-Z0oHEHAFDZkffN8Qc39zNZjQlMDkPJRyyyZieU1VH7u8c5S+qHZ2S8ixdKIAxEjfHO7FJxXmJWgteOghVanIsg==
 
 bare-events@^2.1.0, bare-events@^2.2.0, bare-events@^2.2.2, bare-events@^2.3.1, bare-events@^2.5.0, bare-events@^2.5.3, bare-events@^2.5.4, bare-events@^2.6.0, bare-events@^2.6.1, bare-events@^2.7.0, bare-events@^2.8.2, bare-events@^2.8.3, bare-events@^2.9.1:
   version "2.9.2"
@@ -2340,7 +2324,7 @@ bare-format@^1.0.0:
   dependencies:
     bare-inspect "^3.0.0"
 
-bare-fs@^4.0.0, bare-fs@^4.0.1, bare-fs@^4.1.6, bare-fs@^4.2.1, bare-fs@^4.2.3, bare-fs@^4.5.0, bare-fs@^4.5.1, bare-fs@^4.5.2, bare-fs@^4.5.6, bare-fs@^4.7.0, bare-fs@^4.7.1, bare-fs@^4.7.4, bare-fs@^4.8.0, bare-fs@^4.8.1, bare-fs@^4.8.2:
+bare-fs@^4.0.0, bare-fs@^4.0.1, bare-fs@^4.1.6, bare-fs@^4.2.1, bare-fs@^4.2.3, bare-fs@^4.5.0, bare-fs@^4.5.1, bare-fs@^4.5.2, bare-fs@^4.5.6, bare-fs@^4.7.1, bare-fs@^4.7.4, bare-fs@^4.8.0, bare-fs@^4.8.1, bare-fs@^4.8.2:
   version "4.8.4"
   resolved "https://registry.yarnpkg.com/bare-fs/-/bare-fs-4.8.4.tgz#f342288e7e5d9d8e79917078e1f45950507828c5"
   integrity sha512-MPC2eyrpbk3A873sK4y6rk+Iv4o2enxTjHZ8zH3HO0mjrpm5XjnguY2XmfidIsDV6vnjpbMBKUAJpV0ISD2SsQ==
@@ -2401,6 +2385,15 @@ bare-https@^3.0.0:
     bare-http1 "^4.4.0"
     bare-tcp "^2.2.0"
     bare-tls "^3.0.0"
+
+bare-https@^4.0.0:
+  version "4.0.0"
+  resolved "https://registry.yarnpkg.com/bare-https/-/bare-https-4.0.0.tgz#fecb2e95e818183940160a62f93701132fe2e5fb"
+  integrity sha512-vLKYUY5OhNSwMCU8hImxeuTWJ+JKY4LAGda8xUAszhoQL/jiUrF0e8vdm1bz92EVw4ciZ7zXHYZNwz5hL7cYUg==
+  dependencies:
+    bare-http1 "^4.4.0"
+    bare-tcp "^2.2.0"
+    bare-tls "^4.0.0"
 
 bare-inspect@^3.0.0, bare-inspect@^3.1.5:
   version "3.1.10"
@@ -2572,12 +2565,13 @@ bare-process@^4.2.1, bare-process@^4.2.2, bare-process@^4.5.1:
     bare-signals "^5.0.0"
     bare-stdio "^1.0.1"
 
-bare-rpc@^2.0.0:
-  version "2.0.0"
-  resolved "https://registry.yarnpkg.com/bare-rpc/-/bare-rpc-2.0.0.tgz#366a50cb9770025232d1ff31603de867fa552ead"
-  integrity sha512-E2dHwvuN3CfCW+F3nS3grxusbWQzY7pEoeinjhGq0UMgCcF5sIg6EtM46AyyFd+cKqbK5/ufuC7NaFVq5P2I2A==
+bare-rpc@^2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/bare-rpc/-/bare-rpc-2.1.0.tgz#89ece6f675c52b92ef54ee0a7bc0bff715391670"
+  integrity sha512-nz9gcSFvQe3nE6v4fE+XRpX14WGzypBISJOkP2EgWVIJMNzkOcDEex6an7bC71x+qX8RKugPABz+QVzgURJV5A==
   dependencies:
     b4a "^1.6.6"
+    bare-abort-controller "^1.1.2"
     bare-stream "^2.1.3"
     compact-encoding "^3.0.0"
     safety-catch "^1.0.2"
@@ -2647,7 +2641,7 @@ bare-stow-runtime@^0.1.1:
     bare-stow-protocol "^0.1.0"
     bare-stream "^2.13.1"
 
-bare-stow-target-react-native@^0.3.0:
+bare-stow-target-react-native@0.3.0:
   version "0.3.0"
   resolved "https://registry.yarnpkg.com/bare-stow-target-react-native/-/bare-stow-target-react-native-0.3.0.tgz#19268206a96a1c6b805ad59b036ae0815e8b5ea0"
   integrity sha512-6bl9QdXyThbTgMqFHMG3UuPhBnQI11y7Uoqxmf9ZVUjyAXJnmb5Or0lDjcVKXvym0S28eBGQxecH/0ybKvCQww==
@@ -2667,15 +2661,6 @@ bare-stow@0.3.6:
     bare-type-stripper "^0.1.7"
     bare-unpack "^1.1.4"
     paparam "^1.15.0"
-
-bare-stream@2.13.3:
-  version "2.13.3"
-  resolved "https://registry.yarnpkg.com/bare-stream/-/bare-stream-2.13.3.tgz#f6186c7cbb4bbf53a4560f35e48b16373ba51ce6"
-  integrity sha512-Kc+brLqvEqGkjyfiwJmImAOqLZL7OsoLKuavx+hJjgVV3nLTOjloJyPMFxjUPerGGHrNH0fLU06jjykMLWrERQ==
-  dependencies:
-    b4a "^1.8.1"
-    streamx "^2.25.0"
-    teex "^1.0.1"
 
 bare-stream@^2.0.0, bare-stream@^2.1.2, bare-stream@^2.1.3, bare-stream@^2.10.0, bare-stream@^2.13.1, bare-stream@^2.13.3, bare-stream@^2.6.3, bare-stream@^2.6.4, bare-stream@^2.6.5, bare-stream@^2.7.0, bare-stream@^2.9.1:
   version "2.13.4"
@@ -2741,6 +2726,14 @@ bare-tls@^3.0.0:
   version "3.2.1"
   resolved "https://registry.yarnpkg.com/bare-tls/-/bare-tls-3.2.1.tgz#eef7cdd3f158f4b10a8b182b741043904446120f"
   integrity sha512-H/q9m7jG47TJYormGXnp4lCP11VPcpVatumpQtze+fL53J3SDRF67nilcz/u0pAnpvNjTCj2Xc+fGXrF9/yzBg==
+  dependencies:
+    bare-net "^2.0.1"
+    bare-stream "^2.6.4"
+
+bare-tls@^4.0.0:
+  version "4.2.0"
+  resolved "https://registry.yarnpkg.com/bare-tls/-/bare-tls-4.2.0.tgz#7176071b2120b236afb2a1f8f6c912968ecf5301"
+  integrity sha512-skWnOwNHYsOEX7ln1hAuOBJ7WZR/6cEniPXck+0cEvzlDh7jAbR3JSZm0NsjRDYgv2TpeuiadasQPZ79AtaIAg==
   dependencies:
     bare-net "^2.0.1"
     bare-stream "^2.6.4"
@@ -3689,7 +3682,7 @@ fast-fifo@^1.1.0, fast-fifo@^1.3.0, fast-fifo@^1.3.2:
   resolved "https://registry.yarnpkg.com/fast-fifo/-/fast-fifo-1.3.2.tgz#286e31de96eb96d38a97899815740ba2a4f3640c"
   integrity sha512-/d9sfos4yxzpwkDkuN7k2SqFKtYNmCTzgfEpz82x34IM9/zc8KGxQoXg1liNC/izpRM/MBdt44Nmx41ZWqk+FQ==
 
-fast-safe-stringify@2.1.1:
+fast-safe-stringify@^2.1.1:
   version "2.1.1"
   resolved "https://registry.yarnpkg.com/fast-safe-stringify/-/fast-safe-stringify-2.1.1.tgz#c406a83b6e70d9e35ce3b30a81141df30aeba884"
   integrity sha512-W+KJc2dmILlPplD/H4K9l9LcAHAfPtP6BY84uVLXQ6Evcz9Lcg33Y2z1IVblT6xdY54PXYVHEv+0Wpq8Io6zkA==
@@ -4091,7 +4084,7 @@ hyperdht-stats@^1.7.0:
   resolved "https://registry.yarnpkg.com/hyperdht-stats/-/hyperdht-stats-1.11.1.tgz#f0b4996897a210f9a9eaed8bc47c243009fcae8e"
   integrity sha512-vi492Av3nhy0DBbjL4bw3J8l2tiJWZZB1q5Asq3ObGj7WEOhsw9/mW0dKeJiwFB1g1voXnNS1l014oXACle78w==
 
-hyperdht@^6.21.0, hyperdht@^6.23.0:
+hyperdht@^6.21.0:
   version "6.36.0"
   resolved "https://registry.yarnpkg.com/hyperdht/-/hyperdht-6.36.0.tgz#3c57d0006c085bf2274088a42394ff95a15ac5ff"
   integrity sha512-rVRXq8stFtR0fScIdJqtWvaO7x8G3voUdw6vRypU4iFk5r67XMu4ge2q8VxJZdYosPKuU+G9r5+7/y93QN+wNQ==
@@ -4335,6 +4328,11 @@ json5@^2.2.3:
   resolved "https://registry.npmjs.org/json5/-/json5-2.2.3.tgz"
   integrity sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==
 
+jsonrepair@^3.15.0:
+  version "3.15.0"
+  resolved "https://registry.yarnpkg.com/jsonrepair/-/jsonrepair-3.15.0.tgz#03b4c15f313f0a6e6a1ccb66b6deeeb859e6f0c8"
+  integrity sha512-wy8OTjwsJwQRnQJkKnMJJ9vcytRdBPAgIF/Hy6+s1dAj42BHMKiyL8JzEieIl3JY7idt8eyHwBWTO8mh/+mtwA==
+
 kademlia-routing-table@^1.0.1:
   version "1.0.6"
   resolved "https://registry.yarnpkg.com/kademlia-routing-table/-/kademlia-routing-table-1.0.6.tgz#6d76fe4415d8a51d3181b20882bc0eb2fe859ee1"
@@ -4430,11 +4428,6 @@ lightningcss@^1.30.1:
     lightningcss-linux-x64-musl "1.33.0"
     lightningcss-win32-arm64-msvc "1.33.0"
     lightningcss-win32-x64-msvc "1.33.0"
-
-llm-splitter@^0.2.0:
-  version "0.2.0"
-  resolved "https://registry.yarnpkg.com/llm-splitter/-/llm-splitter-0.2.0.tgz#714d8ee8a444d09431aab6d3db80f60c32e13fef"
-  integrity sha512-Yqi947Vk5Ps2YqhOV8K+RR6bseLhZLIVfovpWJH5cT7GE4Pca8/3iny/3oQ47scD7SfQd3whhxMfc+KgxTgDHA==
 
 locate-path@^5.0.0:
   version "5.0.0"
@@ -5522,7 +5515,7 @@ react@19.3.0:
   resolved "https://registry.yarnpkg.com/react/-/react-19.3.0.tgz#e20aa3a14687075ce863351b5878b0608c3fbfb2"
   integrity sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog==
 
-ready-resource@^1.0.0, ready-resource@^1.0.1, ready-resource@^1.1.1, ready-resource@^1.1.2, ready-resource@^1.2.0:
+ready-resource@^1.0.0, ready-resource@^1.0.1, ready-resource@^1.1.1, ready-resource@^1.2.0:
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/ready-resource/-/ready-resource-1.2.0.tgz#4d5b78f96b707bcba3fce972ec89bdf7c1e3993c"
   integrity sha512-nfcco/8iAFV0M+2PYnmIc+/xY0iRb35d42HFHQ7AfjulbGEAFa+XWpByfwSyeVeiBoMLLFVMv1HixxNCqzSQ1g==
@@ -6455,11 +6448,6 @@ zod@4.6.5:
   version "4.6.5"
   resolved "https://registry.yarnpkg.com/zod/-/zod-4.6.5.tgz#e3af3edbdc260239c52f73caad05dbbffe6e82cd"
   integrity sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q==
-
-zod@^4.1.13:
-  version "4.6.7"
-  resolved "https://registry.yarnpkg.com/zod/-/zod-4.6.7.tgz#e806cf64a7f4e37635ce9f2f52c04c3766f75e5b"
-  integrity sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==
 
 zxing-wasm@3.1.7:
   version "3.1.7"

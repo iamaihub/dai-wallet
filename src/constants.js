@@ -48,4 +48,5 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'hy', name: 'Armenian', nativeName: 'Հայերեն' },
   { code: 'sr', name: 'Serbian', nativeName: 'Српски' },
   { code: 'uk', name: 'Ukrainian', nativeName: 'Українська' },
+  { code: 'th', name: 'Thai', nativeName: 'ไทย' },
 ];

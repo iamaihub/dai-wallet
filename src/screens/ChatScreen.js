@@ -9,7 +9,7 @@ const FEE_CURRENCY_CODES = ['DAI', ...STABLE_TICKERS];
 import {
   View, Text, TextInput, TouchableOpacity, ScrollView,
   ActivityIndicator, StyleSheet, Alert, PanResponder,
-  KeyboardAvoidingView, Platform, Modal,
+  KeyboardAvoidingView, Platform, Modal, Image,
 } from 'react-native';
 // Mirrors FEEDBACK_COMMENT_MAX in dev/node/src/miner-node.js — keep in sync.
 const FEEDBACK_COMMENT_MAX = 300;
@@ -21,6 +21,7 @@ import * as FileSystem from 'expo-file-system';
 // Matches miner MAX_ATTACHMENT_BYTES (1 MB). Text inlined; images as data URLs.
 const MAX_ATTACH_BYTES = 1 * 1024 * 1024;
 const IMAGE_EXT_RE = /\.(png|jpe?g|webp|gif|bmp)$/i;
+const AUDIO_EXT_RE = /\.(wav|mp3|flac|ogg|m4a|aac|webm)$/i;
 const TEXT_EXT_RE = /\.(txt|md|markdown|json|csv|log|js|jsx|ts|tsx|py|html?|css|ya?ml|xml|sh|sql|rs|go|java|c|cpp|h|rb|php)$/i;
 
 // ── Log fee slider: 1 kDAI (=1000 μDAI, 1e-6 DAI) → 1 DAI, logarithmic ─────────
@@ -148,6 +149,10 @@ function renderMarkdown(text) {
       elements.push(<Text key={i} style={s.mdBullet}><Text>{m[1]+'.  '}</Text>{parseInline(m[2])}</Text>);
     } else if (line.match(/^---+$/)) {
       elements.push(<View key={i} style={s.mdRule} />);
+    } else if ((m = line.match(/^!\[([^\]]*)\]\((data:image\/[^)]+)\)$/))) {
+      elements.push(<Image key={i} source={{ uri: m[2] }} style={{ width: '100%', height: 220, resizeMode: 'contain', borderRadius: 8 }} />);
+    } else if (/^\[audio\]\(data:/i.test(line) || (line.includes('data:audio/') && line.length > 400)) {
+      elements.push(<Text key={i} style={s.resultText}>Speech was generated. Play it from the desktop chat.</Text>);
     } else if (line.trim() === '') {
       if (i > 0 && lines[i - 1].trim() !== '') elements.push(<View key={i} style={{ height: 8 }} />);
     } else {
@@ -191,7 +196,7 @@ const CASCADE_STATUS_WORDS = [
 const randomStatusWord = () => CASCADE_STATUS_WORDS[Math.floor(Math.random() * CASCADE_STATUS_WORDS.length)];
 
 // ── Main screen ───────────────────────────────────────────────────────────────
-export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress, balances, getPrivateKey }) {
+export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress, balances, getPrivateKey, t = (key) => key }) {
   const [message,    setMessage]    = useState('');
   const [budget,     setBudget]     = useState(_pctToDai(0)); // default preset = 1 kDAI (1000 μDAI)
   // Fee currency — DAI (log slider) or a stablecoin (budget in display units,
@@ -303,7 +308,7 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
   const pickAttachment = async () => {
     try {
       const result = await DocumentPicker.getDocumentAsync({
-        type: ['text/*', 'image/*', 'application/json', '*/*'],
+        type: ['text/*', 'image/*', 'audio/*', 'application/json', '*/*'],
         copyToCacheDirectory: true,
       });
       if (result.canceled || !result.assets?.length) return;
@@ -314,15 +319,26 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
       }
       const mime = file.mimeType || '';
       const isImage = mime.startsWith('image/') || IMAGE_EXT_RE.test(file.name || '');
+      const isAudio = mime.startsWith('audio/') || AUDIO_EXT_RE.test(file.name || '');
       const isText = mime.startsWith('text/') || /json|xml|javascript|yaml/.test(mime) || TEXT_EXT_RE.test(file.name || '');
-      if (!isImage && !isText) {
-        Alert.alert('Unsupported file', 'Attach text (txt/md/json/csv/code) or images (png/jpg/webp/gif).');
+      if (!isImage && !isText && !isAudio) {
+        Alert.alert('Unsupported file', 'Attach text, an image, or audio (wav/mp3/ogg/flac/m4a).');
         return;
       }
-      if (isImage) {
+      if (isImage && attachedFile?.kind === 'image' && attachedFile.dataUrl && !attachedFile.extra) {
         const b64 = await FileSystem.readAsStringAsync(file.uri, { encoding: FileSystem.EncodingType.Base64 });
-        const dataUrl = `data:${mime || 'image/png'};base64,${b64}`;
-        setAttachedFile({ name: file.name, kind: 'image', mime: mime || 'image/png', dataUrl, size: file.size });
+        setAttachedFile({
+          ...attachedFile,
+          extra: { name: file.name, kind: 'image', mime: mime || 'image/png', dataUrl: `data:${mime || 'image/png'};base64,${b64}`, size: file.size },
+        });
+        return;
+      }
+      if (isImage || isAudio) {
+        const b64 = await FileSystem.readAsStringAsync(file.uri, { encoding: FileSystem.EncodingType.Base64 });
+        const kind = isAudio ? 'audio' : 'image';
+        const fallbackMime = kind === 'audio' ? 'audio/wav' : 'image/png';
+        const dataUrl = `data:${mime || fallbackMime};base64,${b64}`;
+        setAttachedFile({ name: file.name, kind, mime: mime || fallbackMime, dataUrl, size: file.size });
       } else {
         const content = await FileSystem.readAsStringAsync(file.uri, { encoding: FileSystem.EncodingType.UTF8 });
         setAttachedFile({
@@ -339,10 +355,10 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
 
   function attachmentPayload(file) {
     if (!file) return null;
-    if (file.kind === 'image' || file.dataUrl) {
-      return [{ name: file.name, mime: file.mime, dataUrl: file.dataUrl }];
-    }
-    return [{ name: file.name, mime: file.mime || 'text/plain', content: file.content }];
+    const one = (f) => (f.kind === 'image' || f.kind === 'audio' || f.dataUrl)
+      ? { name: f.name, mime: f.mime, dataUrl: f.dataUrl }
+      : { name: f.name, mime: f.mime || 'text/plain', content: f.content };
+    return file.extra?.dataUrl ? [one(file), one(file.extra)] : [one(file)];
   }
 
   // ── Node fetch ────────────────────────────────────────────────────────────
@@ -461,9 +477,10 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
     if (!jobRes.ok || !jobRef.jobId) throw new Error(jobRef.error || 'Failed to submit job.');
 
     const jobId   = jobRef.jobId;
-    const deadline = Date.now() + POLL_TIMEOUT_MS;
+    const longJob = /^\/(image|video|music|upscale|stereo|depth)\b/i.test(String(q || ''));
+    const deadline = Date.now() + (longJob ? 420_000 : POLL_TIMEOUT_MS);
     while (true) {
-      if (Date.now() >= deadline) throw new Error('Job timed out (2 min). Try again.');
+      if (Date.now() >= deadline) throw new Error(longJob ? 'Job timed out (7 min). Try again.' : 'Job timed out (2 min). Try again.');
       await new Promise(r => setTimeout(r, POLL_INTERVAL_MS));
       const sRes = await fetch(`${base}/job/${jobId}/status`);
       const st   = await sRes.json();
@@ -614,7 +631,7 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
     } else if (!q && attachedFile) {
       q = 'Please analyze the attached file(s).';
     }
-    const icon = attachedFile?.kind === 'image' ? '🖼️' : '📎';
+    const icon = attachedFile?.kind === 'image' ? '🖼️' : attachedFile?.kind === 'audio' ? '🔊' : '📎';
     pushMsg({
       role: 'user',
       text: text || `${icon} ${attachedFile?.name}`,
@@ -628,10 +645,13 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
   };
 
   const copyMessage = async (msg) => {
-    const text = msg.text
+    const raw = msg.text
       || (requestedReplyFormat(msg.prompt) === 'json'
         ? (typeof msg.output === 'string' ? msg.output : JSON.stringify(msg.output, null, 2))
         : proseFromValue(msg.output));
+    const text = String(raw || '')
+      .replace(/!\[[^\]]*\]\(data:[^)]+\)/g, '[image]')
+      .replace(/\[audio\]\(data:[^)]+\)/g, '[audio]');
     if (!text) return;
     await Clipboard.setStringAsync(text);
     Alert.alert('Copied', 'Response copied to clipboard');
@@ -786,11 +806,8 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
       >
         {messages.length === 0 && !loading ? (
           <View style={s.emptyState}>
-            <Text style={s.emptyTitle}>Ask the network anything</Text>
-            <Text style={s.emptyHint}>
-              Answers come from AI miners on the DAI network.{'\n'}
-              Real-time data skills charge the fee you set below.
-            </Text>
+            <Text style={s.emptyTitle}>{t('chat.empty_title')}</Text>
+            <Text style={s.emptyHint}>{t('chat.empty_body')}</Text>
           </View>
         ) : null}
 
@@ -847,8 +864,8 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
           <View style={s.attachChipRow}>
             <View style={s.attachChip}>
               <Text style={s.attachChipText} numberOfLines={1}>
-                {attachedFile.kind === 'image' ? '🖼️ ' : '📎 '}
-                {attachedFile.name}
+                {attachedFile.kind === 'image' ? '🖼️ ' : attachedFile.kind === 'audio' ? '🔊 ' : '📎 '}
+                {attachedFile.name}{attachedFile.extra ? ` + ${attachedFile.extra.name}` : ''}
                 {attachedFile.size ? ` (${Math.max(1, Math.round(attachedFile.size / 1024))} KB)` : ''}
               </Text>
               <TouchableOpacity onPress={removeAttachment}>
