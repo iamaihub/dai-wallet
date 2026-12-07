@@ -168,7 +168,7 @@ const POLL_INTERVAL_MS = 2000;
 const POLL_TIMEOUT_MS  = 120_000;
 
 // Cycled through the typing-indicator status text while waiting on a request with
-// no real progress signal (askNode / job submit) — mirrors dev/node's chat cascade
+// no real progress signal (estimate / job submit) — mirrors dev/node's chat cascade
 // animation so both apps show the same vocabulary during an otherwise-silent wait.
 const CASCADE_STATUS_WORDS = [
   'Processing', 'Computing', 'Analyzing', 'Synthesizing', 'Reasoning', 'Evaluating',
@@ -361,50 +361,45 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
     return file.extra?.dataUrl ? [one(file), one(file.extra)] : [one(file)];
   }
 
-  // ── Node fetch ────────────────────────────────────────────────────────────
-  async function askNode(q, { attachments, datasetId } = {}) {
-    const candidates = [
-      activeNodeUrl,
-      ...nodes.map(n => n.url).filter(u => u !== activeNodeUrl),
-    ].filter(Boolean);
+  // ── Fee quote. The model is not called. ───────────────────────────────────
+  function nodeBases() {
+    return [activeNodeUrl, ...nodes.map(n => n.url).filter(u => u !== activeNodeUrl)].filter(Boolean);
+  }
 
+  async function estimateOnNode(q, { attachments, datasetId } = {}) {
     let lastErr = null;
-    for (const url of candidates) {
+    for (const url of nodeBases()) {
+      const base = url.replace(/\/$/, '');
       try {
-        const base = url.replace(/\/$/, '');
-        const ctrl  = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 120_000);
-        let res;
-        try {
-          const body = {
-            message: q || 'Please analyze the attached file(s).',
-            walletAddress: selectedAddress,
-            address: selectedAddress,
-            requesterAddress: selectedAddress,
-          };
-          if (attachments?.length) body.attachments = attachments;
-          if (datasetId) body.datasetId = datasetId;
-          res = await fetch(`${base}/chat/ask`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body),
-            signal: ctrl.signal,
-          });
-        } finally { clearTimeout(timer); }
-
+        const body = {
+          type: 'compute',
+          prompt: q || 'Please analyze the attached file(s).',
+          currency: feeCurrency,
+          requesterAddress: selectedAddress || undefined,
+        };
+        if (attachments?.length) body.attachments = attachments;
+        if (datasetId) body.dataset = datasetId;
+        const res = await fetch(`${base}/api/estimate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
         const data = await res.json().catch(() => ({}));
-        // 412 = dataset download required — surface to caller, not as a hard fail
-        if (res.status === 412 && data.code === 'HF_DATASET_DOWNLOAD_REQUIRED') {
-          return { data, base, datasetRequired: true };
-        }
         if (!res.ok) {
-          lastErr = data.error || `HTTP ${res.status}`;
+          const err = new Error(data.error || `HTTP ${res.status}`);
+          err.code = data.code;
+          err.base = base;
+          if (data.code === 'dataset_not_installed' || data.code === 'CONTEXT_TOO_LARGE') throw err;
+          lastErr = err;
           continue;
         }
         return { data, base };
-      } catch (e) { lastErr = e.message; }
+      } catch (e) {
+        if (e.code === 'dataset_not_installed' || e.code === 'CONTEXT_TOO_LARGE') throw e;
+        lastErr = e;
+      }
     }
-    throw new Error(lastErr || 'All nodes unreachable for chat');
+    throw lastErr || new Error('All nodes unreachable for estimate');
   }
 
   async function downloadDatasetOnNode(base, datasetId) {
@@ -418,11 +413,13 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
   // completion, and renders the result. The wallet has no Private mode — every
   // message takes this path, mirroring dev/node's submitComputeJob/
   // _submitSkillJob (same /job + poll + settle flow, same backend).
-  async function submitPaidJob(q, base, { type, skillId, payload, atts, datasetId, labelHint } = {}) {
+  async function submitPaidJob(q, base, { type, skillId, payload, atts, datasetId, labelHint, maxBudgetRaw, maxOutputTokens, contextTokens } = {}) {
     if (!selectedAddress) { pushMsg({ role: 'ai', error: true, text: 'Select a wallet to pay the job fee.' }); return; }
     const feeDecimals = feeCurrency === 'DAI' ? 1_000_000_000 : 100;
-    const maxBudget = Math.max(1, Math.round(budget * feeDecimals));
-    if (feeCurrency === 'DAI' && budget > balance) { pushMsg({ role: 'ai', error: true, text: `Insufficient balance: ${balance.toFixed(2)} DAI available.` }); return; }
+    const sliderRaw = Math.max(1, Math.round(budget * feeDecimals));
+    const maxBudget = Math.max(sliderRaw, maxBudgetRaw || 0);
+    const chargeDai = maxBudget / 1_000_000_000;
+    if (feeCurrency === 'DAI' && chargeDai > balance) { pushMsg({ role: 'ai', error: true, text: `Insufficient balance: ${balance.toFixed(2)} DAI available, fee is ${chargeDai.toPrecision(3)} DAI.` }); return; }
 
     // Fee-required job types need a signed payment proof (paymentTx) bound to
     // jobId + miner + amount + nonce — the node rejects them with 402 otherwise.
@@ -467,6 +464,8 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
     };
     if (skillId) body.skillId = skillId;
     if (datasetId) body.dataset = datasetId;
+    if (maxOutputTokens) body.maxOutputTokens = maxOutputTokens;
+    if (contextTokens) body.contextTokens = contextTokens;
     const jobRes = await fetch(`${base}/job`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -512,13 +511,11 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
     } else {
       const reply = presentChatReply(
         q,
-        rData?.profile?.computeOutput || rData?.profile?.nlResponse || 'No response generated.',
+        rData?.profile?.computeOutput || rData?.profile?.nlResponse || rData?.reasoning || 'No response generated.',
       );
       pushMsg({
         role: 'ai', type: 'chat', text: reply,
-        // Cosmetic only — carried over from askNode's free classification (see
-        // submitText) so the header still reads "AI · task cascade" etc.; the
-        // reply text itself always comes from this real, paid, gossiped job.
+        // Cosmetic labels from the estimate route. The reply text is the paid job.
         fromChainHistory: !!labelHint?.fromChainHistory,
         cascade: !!(labelHint?.cascade || labelHint?.tasks),
         skill: labelHint?.skill,
@@ -541,76 +538,70 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
     setLoading(true);
 
     try {
-      // askNode (/chat/ask) classifies the message for free — it's never shown to
-      // the user here. The one thing it's still needed for is the dataset-install
-      // interactive flow (a paid job has no human to ask mid-run) and knowing
-      // whether a community skill matched (which needs its own fee-confirmation
-      // dialog before paying). Every actual answer — including what askNode
-      // itself would have answered for free — gets submitted as its own real,
-      // paid, gossiped job: the free reply is discarded, not shown.
+      // Quote first. A missing dataset is an estimate error. The model is not run
+      // to decide the fee, and /chat/ask is not called.
       if (atts?.length) setStatusText('Reading attachment…');
-      else startCascadeWords();
-      let { data: askData, base, datasetRequired } = await askNode(q, { attachments: atts });
-      stopCascadeWords();
-
-      let forcedDatasetId = null;
-
-      // Dataset approval loop (matches desktop HF_DATASET_DOWNLOAD_REQUIRED flow)
-      if (datasetRequired && askData.datasetId) {
+      else setStatusText('Estimating fee…');
+      let datasetId = null;
+      let est;
+      try {
+        est = await estimateOnNode(q, { attachments: atts });
+      } catch (e) {
+        if (e.code !== 'dataset_not_installed') throw e;
+        const id = (String(e.message).match(/Dataset "([^"]+)"/) || [])[1];
         const install = await new Promise((resolve) => {
           Alert.alert(
             'Dataset required',
-            `Install "${askData.datasetId}" on this miner to answer?\n\n${askData.installInstructions || 'Stored under ~/.dai-miner/brain-data/hf-datasets/'}`,
+            e.message || 'This reply needs a dataset that is not installed on the miner.',
             [
               { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
-              { text: 'Download', onPress: () => resolve(true) },
+              ...(id ? [{ text: 'Download', onPress: () => resolve(true) }] : []),
             ],
           );
         });
-        if (!install) {
-          pushMsg({ role: 'ai', type: 'chat', text: `Download declined for \`${askData.datasetId}\`.` });
+        if (!install || !id) {
+          pushMsg({ role: 'ai', error: true, text: e.message || 'Dataset required.' });
           setStatusText('');
           return;
         }
-        setStatusText(`Downloading ${askData.datasetId}…`);
-        await downloadDatasetOnNode(base, askData.datasetId);
-        forcedDatasetId = askData.datasetId;
+        setStatusText(`Downloading ${id}…`);
+        await downloadDatasetOnNode(e.base || activeNodeUrl.replace(/\/$/, ''), id);
+        datasetId = id;
+        est = await estimateOnNode(q, { attachments: atts, datasetId });
       }
 
-      // Community skill needing a fee — askData.skillId came from askNode's free
-      // classification; it never actually ran the skill in this case.
-      if (askData.type === 'skill' && askData.skillId) {
-        const feeDecimals = feeCurrency === 'DAI' ? 1_000_000_000 : 100;
-        const maxBudget = Math.max(feeCurrency === 'DAI' ? 0 : 1, Math.round(budget * feeDecimals));
-        if (!(maxBudget > 0)) {
-          setFeeOpen(true);
-          Alert.alert('Fee Required', 'This question needs a real-time data skill. Set a fee using the slider and try again.');
-          return;
-        }
-        if (!selectedAddress) { pushMsg({ role: 'ai', error: true, text: 'Select a wallet to pay the skill fee.' }); return; }
-        if (feeCurrency === 'DAI' && budget > balance) { pushMsg({ role: 'ai', error: true, text: `Insufficient balance: ${balance.toFixed(2)} DAI available.` }); return; }
-
-        const payOk = await new Promise((resolve) => {
-          Alert.alert(
-            'Pay skill fee',
-            `Pay ${budget} ${feeCurrency} to this miner to run ${askData.skillId}?`,
-            [
-              { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
-              { text: 'Pay', onPress: () => resolve(true) },
-            ],
-          );
-        });
-        if (!payOk) {
-          pushMsg({ role: 'ai', type: 'chat', text: 'Skill fee declined.' });
-          return;
-        }
-        await submitPaidJob(q, base, { type: 'skill', skillId: askData.skillId, payload: askData.input || {} });
+      const { data, base } = est;
+      const raw = data.fees?.recommended?.raw || data.fees?.minimum?.raw;
+      if (!(raw > 0)) throw new Error('Estimate did not return a fee.');
+      const shown = feeCurrency === 'DAI'
+        ? `${(raw / 1_000_000_000).toPrecision(3)} DAI`
+        : `${raw} ${feeCurrency}`;
+      const skillId = data.route?.mode === 'identity' ? 'dai_identity' : (data.route?.skillId || null);
+      setStatusText(`Fee ${shown}`);
+      const payOk = await new Promise((resolve) => {
+        Alert.alert(
+          'Job fee',
+          skillId ? `Pay about ${shown} to run ${skillId}?` : `Pay about ${shown} for this reply?`,
+          [
+            { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
+            { text: 'Pay', onPress: () => resolve(true) },
+          ],
+        );
+      });
+      if (!payOk) {
+        pushMsg({ role: 'ai', type: 'chat', text: 'Fee declined.' });
+        setStatusText('');
         return;
       }
-
-      // Everything else: free chat / cascade / inline skill / hf-model / dataset
-      // Q&A — all become a real paid compute job instead of askData's free reply.
-      await submitPaidJob(q, base, { type: 'compute', atts, datasetId: forcedDatasetId, labelHint: askData });
+      await submitPaidJob(q, base, {
+        type: skillId && skillId !== 'dai_identity' ? 'skill' : 'compute',
+        skillId,
+        atts,
+        datasetId,
+        maxBudgetRaw: raw,
+        maxOutputTokens: data.maxOutputTokens,
+        contextTokens: data.contextTokens,
+      });
     } catch (err) {
       pushMsg({ role: 'ai', error: true, text: err.message || 'Something went wrong.' });
       setStatusText('');

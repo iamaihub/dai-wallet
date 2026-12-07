@@ -5,6 +5,8 @@ import {
 } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { CameraView, useCameraPermissions } from 'expo-camera';
+import { getPrivateKey } from '../services/storage';
+import { deriveSigningKeypair, signData, buildJobPaymentTx } from '../services/signing';
 
 export default function AIScreen({ t, wallets = [], selectedAddress, balances = {}, setSelectedAddress, saveSelectedAddress, activeNodeUrl, nodes = [] }) {
   // Try activeNodeUrl first, then other nodes by latency, then nothing.
@@ -188,14 +190,74 @@ export default function AIScreen({ t, wallets = [], selectedAddress, balances = 
     setResolveResults([]);
 
     try {
-      // Submit verdict job
+      if (!connectedAddr) throw new Error('Select a wallet to pay for the identity scan.');
+      const base = (activeNodeUrl || '').replace(/\/$/, '');
+      if (!base) throw new Error('No node connected.');
+      const estRes = await callApi('/api/estimate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'compute',
+          skillId: 'dai_identity',
+          address: inputToUse,
+          prompt: inputToUse,
+          currency: 'DAI',
+          requesterAddress: connectedAddr,
+        }),
+      });
+      const est = await estRes.json().catch(() => ({}));
+      if (!estRes.ok) throw new Error(est.error || 'Could not estimate the scan fee.');
+      const maxBudget = est.fees?.recommended?.raw || est.fees?.minimum?.raw;
+      if (!(maxBudget > 0)) throw new Error('Estimate did not return a fee.');
+      const shown = `${(maxBudget / 1_000_000_000).toPrecision(3)} DAI`;
+      if (maxBudget / 1_000_000_000 > connectedBal) throw new Error(`Insufficient balance for a ${shown} scan.`);
+      const payOk = await new Promise((resolve) => {
+        Alert.alert('Scan fee', `Pay about ${shown} to scan this address?`, [
+          { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
+          { text: 'Pay', onPress: () => resolve(true) },
+        ]);
+      });
+      if (!payOk) return;
+
+      const privateKeyHex = await getPrivateKey(connectedAddr);
+      if (!privateKeyHex) throw new Error('Private key not found for this wallet.');
+      const { secretKey, signingPublicKey } = await deriveSigningKeypair(privateKeyHex);
+      try {
+        await fetch(`${base}/api/wallet/register-key`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ address: connectedAddr, signingPublicKey, proof: signData(connectedAddr, secretKey) }),
+        });
+      } catch { /* submit reports a missing key */ }
+      const infoRes = await fetch(`${base}/api/miner/info`);
+      const info = await infoRes.json();
+      if (!info.minerAddress) throw new Error('Could not fetch miner address for payment proof.');
+      const nonceRes = await fetch(`${base}/api/wallet/nonce?address=${encodeURIComponent(connectedAddr)}`);
+      const nonceData = await nonceRes.json();
+      if (nonceData.error) throw new Error(nonceData.error);
+      const clientJobId = `job-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const paymentTx = await buildJobPaymentTx({
+        jobId: clientJobId,
+        requesterAddress: connectedAddr,
+        minerAddress: info.minerAddress,
+        amount: maxBudget,
+        nonce: nonceData.nonce || 0,
+        currency: 'DAI',
+        secretKey,
+      });
+
       const jobRes = await callApi('/job', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          id: clientJobId,
           type: 'verdict',
+          skillId: 'dai_identity',
           payload: { address: inputToUse },
-          ...(connectedAddr ? { requesterAddress: connectedAddr } : {}),
+          maxBudget,
+          currency: 'DAI',
+          requesterAddress: connectedAddr,
+          paymentTx,
         }),
       });
       const jobJson = await jobRes.json();
