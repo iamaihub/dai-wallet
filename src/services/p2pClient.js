@@ -1,10 +1,10 @@
-import { deriveSigningKeypair, signData } from './signing';
+import { deriveSigningKeypair, signData, signHybrid } from './signing';
 
 // Build a signed auth payload for P2P mutating requests.
 async function buildAuth(address, signingPublicKey, secretKey, actionFields) {
   const payload = { address, timestamp: Date.now(), ...actionFields };
-  const signature = signData(JSON.stringify(payload), secretKey);
-  return { address, signingPublicKey, signature, timestamp: payload.timestamp };
+  const signed = signHybrid(JSON.stringify(payload), secretKey);
+  return { address, signingPublicKey, ...signed, timestamp: payload.timestamp };
 }
 
 // Register the signing key with the node (idempotent — safe to call before any mutating action).
