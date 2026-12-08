@@ -498,6 +498,7 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
       pushMsg({
         role: 'ai', type: 'skill', skillId,
         jobId:      rData?.jobId || jobId,
+        minerWallet: rData?.minerWallet || null,
         output:     skillOutput,
         prompt:     q,
         text:       nl
@@ -520,6 +521,7 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
         cascade: !!(labelHint?.cascade || labelHint?.tasks),
         skill: labelHint?.skill,
         jobId: rData?.jobId || jobId,
+        minerWallet: rData?.minerWallet || null,
         feedbackPrompt: q,
         feedback: null,
       });
@@ -667,15 +669,44 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
     setFbSending(true);
     setFbError('');
     try {
-      const res = await fetch(`${activeNodeUrl.replace(/\/$/, '')}/api/jobs/${fbTarget.jobId}/feedback`, {
+      const base = activeNodeUrl.replace(/\/$/, '');
+      let minerAddress = fbTarget.minerWallet || null;
+      if (!minerAddress) {
+        const looked = await fetch(`${base}/job/${fbTarget.jobId}/result`);
+        const lookedData = await looked.json().catch(() => ({}));
+        minerAddress = lookedData.minerWallet || null;
+      }
+      if (!minerAddress) {
+        setFbError('This reply has no worker to rate.');
+        setFbSending(false);
+        return;
+      }
+      const privateKeyHex = getPrivateKey ? await getPrivateKey(selectedAddress) : null;
+      if (!privateKeyHex) {
+        setFbError('Private key not found for this wallet.');
+        setFbSending(false);
+        return;
+      }
+      const { secretKey, signingPublicKey } = await deriveSigningKeypair(privateKeyHex);
+      const penalty = fbStars <= 2 ? 5 : 0;
+      // Key order matches node feedbackSignBytes.
+      const signedBytes = JSON.stringify({
+        jobId: fbTarget.jobId,
+        minerAddress,
+        requesterAddress: selectedAddress,
+        stars: fbStars,
+        penalty,
+      });
+      const res = await fetch(`${base}/api/jobs/${fbTarget.jobId}/feedback`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           stars: fbStars,
           comment: fbComment.trim().slice(0, FEEDBACK_COMMENT_MAX),
           requesterAddress: selectedAddress,
-          // Fallback for replies with no backend job record (most chat/cascade
-          // answers) — the node uses these to teach the brain directly instead
-          // of 404ing for lack of a job to look the text up from.
+          minerAddress,
+          penalty,
+          signature: signData(signedBytes, secretKey),
+          signingPublicKey,
           prompt: fbTarget.feedbackPrompt || undefined,
           reply: fbTarget.text || undefined,
         }),
