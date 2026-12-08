@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { fetchChatSuggestions, fetchHistoryMatch } from '../services/nodeClient';
 import { presentChatReply, proseFromValue, requestedReplyFormat } from '../services/chat-reply';
 import { deriveSigningKeypair, signData, buildJobPaymentTx } from '../services/signing';
+import { loadItem, saveItem } from '../services/storage';
+import { rememberReply, resolveStoredReply } from '../services/on-device-reuse';
 import { STABLE_TICKERS, assetMeta } from '../constants/assets';
 import CurrencyPicker from '../components/CurrencyPicker';
 
@@ -230,6 +232,9 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
   const [fbComment, setFbComment] = useState('');
   const [fbSending, setFbSending] = useState(false);
   const [fbError,   setFbError]   = useState('');
+  const [fbAdvanced, setFbAdvanced] = useState(false);
+  const [fbStepId, setFbStepId] = useState(null);
+  const [fbReceipt, setFbReceipt] = useState(null);
   const [suggestions, setSuggestions] = useState([]);
   const [historyBanner, setHistoryBanner] = useState(null);
   const [feeOpen, setFeeOpen] = useState(false);
@@ -246,6 +251,19 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
   };
   const patchMsg = (id, patch) =>
     setMessages(prev => prev.map(m => (m.id === id ? { ...m, ...patch } : m)));
+
+  const rememberShown = async (row) => {
+    if (!selectedAddress || !row?.prompt || !row?.reply) return;
+    const prev = await loadItem('dai_shown_replies', []);
+    await saveItem('dai_shown_replies', rememberReply(Array.isArray(prev) ? prev : [], {
+      wallet: selectedAddress,
+      prompt: row.prompt,
+      reply: row.reply,
+      jobId: row.jobId || null,
+      maxOutputTokens: row.maxOutputTokens ?? null,
+      contextTokens: row.contextTokens ?? null,
+    }));
+  };
 
   const scrollToEnd = () => {
     requestAnimationFrame(() => scrollRef.current?.scrollToEnd({ animated: true }));
@@ -495,19 +513,24 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
     if (type === 'skill') {
       const skillOutput = rData?.profile?.skillOutput ?? rData;
       const nl = rData?.profile?.nlResponse;
+      const replyText = nl
+        ? presentChatReply(q, nl)
+        : (requestedReplyFormat(q) === 'json'
+            ? null
+            : presentChatReply(q, typeof skillOutput === 'string' ? skillOutput : JSON.stringify(skillOutput ?? '')));
       pushMsg({
         role: 'ai', type: 'skill', skillId,
         jobId:      rData?.jobId || jobId,
         minerWallet: rData?.minerWallet || null,
         output:     skillOutput,
         prompt:     q,
-        text:       nl
-          ? presentChatReply(q, nl)
-          : (requestedReplyFormat(q) === 'json'
-              ? null
-              : presentChatReply(q, typeof skillOutput === 'string' ? skillOutput : JSON.stringify(skillOutput ?? ''))),
+        text:       replyText,
         tokensUsed: rData?.profile?.tokensUsed,
+        receipt:    rData?.receipt || null,
         feedback:   null,
+      });
+      await rememberShown({
+        prompt: q, reply: replyText || '', jobId: rData?.jobId || jobId, maxOutputTokens, contextTokens,
       });
     } else {
       const reply = presentChatReply(
@@ -523,7 +546,11 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
         jobId: rData?.jobId || jobId,
         minerWallet: rData?.minerWallet || null,
         feedbackPrompt: q,
+        receipt: rData?.receipt || null,
         feedback: null,
+      });
+      await rememberShown({
+        prompt: q, reply, jobId: rData?.jobId || jobId, maxOutputTokens, contextTokens,
       });
     }
     setStatusText('');
@@ -540,37 +567,70 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
     setLoading(true);
 
     try {
-      // Quote first. A missing dataset is an estimate error. The model is not run
-      // to decide the fee, and /chat/ask is not called.
+      // A stored reply is offered before the quote. Accepting it skips payment.
+      // Declining continues into the estimate. breakdown stays the pre-job quote.
       if (atts?.length) setStatusText('Reading attachment…');
       else setStatusText('Estimating fee…');
       let datasetId = null;
-      let est;
-      try {
-        est = await estimateOnNode(q, { attachments: atts });
-      } catch (e) {
-        if (e.code !== 'dataset_not_installed') throw e;
-        const id = (String(e.message).match(/Dataset "([^"]+)"/) || [])[1];
-        const install = await new Promise((resolve) => {
+      const entries = await loadItem('dai_shown_replies', []);
+      const decision = await resolveStoredReply({
+        entries: Array.isArray(entries) ? entries : [],
+        wallet: selectedAddress,
+        prompt: q,
+        ask: (match) => new Promise((resolve) => {
           Alert.alert(
-            'Dataset required',
-            e.message || 'This reply needs a dataset that is not installed on the miner.',
+            'Stored reply',
+            String(match.reply || '').slice(0, 400),
             [
-              { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
-              ...(id ? [{ text: 'Download', onPress: () => resolve(true) }] : []),
+              { text: 'Estimate', style: 'cancel', onPress: () => resolve(false) },
+              { text: 'Use reply', onPress: () => resolve(true) },
             ],
           );
+        }),
+        estimate: async () => {
+          try {
+            return await estimateOnNode(q, { attachments: atts });
+          } catch (e) {
+            if (e.code !== 'dataset_not_installed') throw e;
+            const id = (String(e.message).match(/Dataset "([^"]+)"/) || [])[1];
+            const install = await new Promise((resolve) => {
+              Alert.alert(
+                'Dataset required',
+                e.message || 'This reply needs a dataset that is not installed on the miner.',
+                [
+                  { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
+                  ...(id ? [{ text: 'Download', onPress: () => resolve(true) }] : []),
+                ],
+              );
+            });
+            if (!install || !id) {
+              const err = new Error(e.message || 'Dataset required.');
+              err.code = 'dataset_declined';
+              throw err;
+            }
+            setStatusText(`Downloading ${id}…`);
+            await downloadDatasetOnNode(e.base || activeNodeUrl.replace(/\/$/, ''), id);
+            datasetId = id;
+            return await estimateOnNode(q, { attachments: atts, datasetId });
+          }
+        },
+      });
+      if (decision.reused) {
+        pushMsg({
+          role: 'ai', type: 'chat', text: decision.match.reply, fromDevice: true,
+          jobId: decision.match.jobId, feedbackPrompt: q, feedback: null,
         });
-        if (!install || !id) {
-          pushMsg({ role: 'ai', error: true, text: e.message || 'Dataset required.' });
-          setStatusText('');
-          return;
-        }
-        setStatusText(`Downloading ${id}…`);
-        await downloadDatasetOnNode(e.base || activeNodeUrl.replace(/\/$/, ''), id);
-        datasetId = id;
-        est = await estimateOnNode(q, { attachments: atts, datasetId });
+        await rememberShown({
+          prompt: q,
+          reply: decision.match.reply,
+          jobId: decision.match.jobId,
+          maxOutputTokens: decision.match.maxOutputTokens,
+          contextTokens: decision.match.contextTokens,
+        });
+        setStatusText('');
+        return;
       }
+      const est = decision.quote;
 
       const { data, base } = est;
       const raw = data.fees?.recommended?.raw || data.fees?.minimum?.raw;
@@ -660,6 +720,16 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
     setFbComment('');
     setFbError('');
     setFbSending(false);
+    setFbAdvanced(false);
+    setFbStepId(null);
+    setFbReceipt(msg.receipt || null);
+    if (!msg.receipt && activeNodeUrl) {
+      const base = activeNodeUrl.replace(/\/$/, '');
+      fetch(`${base}/job/${msg.jobId}/result`)
+        .then(r => r.json())
+        .then(data => { if (data?.receipt) setFbReceipt(data.receipt); })
+        .catch(() => {});
+    }
   };
 
   const closeFeedback = () => { if (!fbSending) setFbTarget(null); };
@@ -707,8 +777,9 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
           penalty,
           signature: signData(signedBytes, secretKey),
           signingPublicKey,
-          prompt: fbTarget.feedbackPrompt || undefined,
+          prompt: fbTarget.feedbackPrompt || fbTarget.prompt || undefined,
           reply: fbTarget.text || undefined,
+          ...(fbStepId ? { stepId: fbStepId } : {}),
         }),
       });
       if (!res.ok) {
@@ -986,6 +1057,23 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
               ))}
             </View>
 
+            <TouchableOpacity onPress={() => setFbAdvanced(v => !v)} style={s.fbAdvancedBtn}>
+              <Text style={s.fbAdvancedLabel}>{fbAdvanced ? '▾' : '▸'} Advanced</Text>
+            </TouchableOpacity>
+            {fbAdvanced ? (
+              <View style={s.fbSteps}>
+                {fbReceipt?.lines?.length ? fbReceipt.lines.map(line => (
+                  <TouchableOpacity key={line.id} onPress={() => setFbStepId(id => id === line.id ? null : line.id)} style={s.fbStep}>
+                    <Text style={[s.fbStepText, fbStepId === line.id && s.fbStepOn]}>
+                      {fbStepId === line.id ? '●' : '○'} {line.id} · {line.ok === false ? 'failed' : 'ok'} · {line.ms} ms
+                    </Text>
+                  </TouchableOpacity>
+                )) : (
+                  <Text style={s.fbStepEmpty}>This job has no step log.</Text>
+                )}
+              </View>
+            ) : null}
+
             <TextInput
               style={s.fbInput}
               value={fbComment}
@@ -1128,7 +1216,14 @@ const s = StyleSheet.create({
   fbCard:        { width: '100%', maxWidth: 420, backgroundColor: '#0d0d0d', borderWidth: 1, borderColor: '#262626', borderRadius: 12, padding: 18 },
   fbTitle:       { color: '#e5e7eb', fontSize: 15, fontWeight: '600' },
   fbSub:         { color: '#6b7280', fontSize: 11, marginTop: 3, marginBottom: 12 },
-  fbStars:       { flexDirection: 'row', gap: 6, marginBottom: 12 },
+  fbStars:       { flexDirection: 'row', gap: 6, marginBottom: 8 },
+  fbAdvancedBtn: { alignSelf: 'flex-start', marginBottom: 8 },
+  fbAdvancedLabel: { color: '#9ca3af', fontSize: 13, fontFamily: 'Iceland_400Regular' },
+  fbSteps:       { marginBottom: 10, gap: 4 },
+  fbStep:        { paddingVertical: 4 },
+  fbStepText:    { color: '#9ca3af', fontSize: 12, fontFamily: 'monospace' },
+  fbStepOn:      { color: '#22c55e' },
+  fbStepEmpty:   { color: '#6b7280', fontSize: 12, fontFamily: 'Iceland_400Regular' },
   fbStarBtn:     { padding: 2 },
   fbStar:        { fontSize: 26, color: '#2a2a2a' },
   fbStarOn:      { color: '#facc15' },
