@@ -13,3 +13,4 @@ export { default as ReferralScreen } from './ReferralScreen';
 export { default as ExplorerScreen } from './ExplorerScreen';
 export { default as PairScreen } from './PairScreen';
 export { default as LendScreen } from './LendScreen';
+export { default as ProgramsScreen } from './ProgramsScreen';

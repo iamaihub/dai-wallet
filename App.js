@@ -57,6 +57,7 @@ import {
   ReferralScreen,
   ExplorerScreen,
   LendScreen,
+  ProgramsScreen,
 } from './src/screens';
 
 // Keep the splash screen visible while we load fonts
@@ -1699,6 +1700,7 @@ function DAIMinerWallet() {
             {settingsMenuRow(t('settings.language_tab'), lang ? lang.nativeName : language, () => setSettingsTab('language'))}
             {settingsMenuRow(t('settings.display_currency'), displayCurrency, () => setSettingsTab('display'))}
             {settingsMenuRow(t('settings.wallets_tab'), null, () => setSettingsTab('wallets'))}
+            {settingsMenuRow(t('settings.programs_tab'), t('settings.programs_sub'), () => setSettingsTab('programs'))}
             {settingsMenuRow(t('settings.lend_tab'), t('settings.lend_sub'), () => setSettingsTab('lend'))}
             {settingsMenuRow(t('settings.danger_tab'), null, () => setSettingsTab('danger'))}
           </ScrollView>
@@ -1716,7 +1718,9 @@ function DAIMinerWallet() {
         </TouchableOpacity>
 
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 140, paddingHorizontal: 10 }} keyboardShouldPersistTaps="handled">
-          {settingsTab === 'lend' ? (
+          {settingsTab === 'programs' ? (
+            <ProgramsScreen t={t} nodeUrl={activeNodeUrl} />
+          ) : settingsTab === 'lend' ? (
             <LendScreen t={t} />
           ) : settingsTab === 'nodes' ? (
             <>
