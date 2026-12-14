@@ -6,6 +6,7 @@ import {
 import { createOrder, applyReferralCode } from '../services/p2pClient';
 import { STABLE_TICKERS, assetMeta } from '../constants/assets';
 import CurrencyPicker from '../components/CurrencyPicker';
+import TickerText from '../components/TickerText';
 
 const DAI_DECIMALS = 1_000_000_000;
 
@@ -158,8 +159,8 @@ export default function CreateOrderScreen({ selectedAddress, activeNodeUrl, getP
       {/* Side — sell only */}
       <View style={styles.section}>
         <Text style={styles.hint}>{atomic
-          ? `You sell ${assetMeta(baseAsset).display} for ${assetMeta(quoteCurrency).display} — locked in escrow, settles atomically on-chain when taken. No payment step.`
-          : `You offer ${assetMeta(baseAsset).display} for sale — locked in escrow until the buyer pays off-chain, then you release.`}</Text>
+          ? <>You sell <TickerText name={assetMeta(baseAsset).display} style={styles.hint} /> for <TickerText name={assetMeta(quoteCurrency).display} style={styles.hint} /> — locked in escrow, settles atomically on-chain when taken. No payment step.</>
+          : <>You offer <TickerText name={assetMeta(baseAsset).display} style={styles.hint} /> for sale — locked in escrow until the buyer pays off-chain, then you release.</>}</Text>
       </View>
 
       {/* Sell asset (base) */}
@@ -175,7 +176,7 @@ export default function CreateOrderScreen({ selectedAddress, activeNodeUrl, getP
 
       {/* Amount */}
       <View style={styles.section}>
-        <Text style={styles.label}>{assetMeta(baseAsset).display} Amount</Text>
+        <Text style={styles.label}><TickerText name={assetMeta(baseAsset).display} style={styles.label} /> Amount</Text>
         <TextInput
           style={styles.input}
           placeholder="e.g. 100"
@@ -201,7 +202,7 @@ export default function CreateOrderScreen({ selectedAddress, activeNodeUrl, getP
 
       {/* Price */}
       <View style={styles.section}>
-        <Text style={styles.label}>Price per {assetMeta(baseAsset).display} ({ONCHAIN.includes(quoteCurrency) ? assetMeta(quoteCurrency).display : quoteCurrency})</Text>
+        <Text style={styles.label}>Price per <TickerText name={assetMeta(baseAsset).display} style={styles.label} /> ({ONCHAIN.includes(quoteCurrency) ? <TickerText name={assetMeta(quoteCurrency).display} style={styles.label} /> : quoteCurrency})</Text>
         <TextInput
           style={styles.input}
           placeholder="e.g. 0.50"

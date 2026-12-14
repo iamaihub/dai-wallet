@@ -14,6 +14,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
 import { ASSETS, assetMeta } from '../constants/assets';
+import TickerText from './TickerText';
 
 export const PER_PAGE = 10;
 const DEBOUNCE_MS = 120;
@@ -127,7 +128,7 @@ export default function AssetBalanceList({
             {...(onPressAsset ? { onPress: () => onPressAsset(r.ticker) } : {})}
           >
             <View style={s.left}>
-              <Text style={s.ticker} numberOfLines={1}>{r.meta.display}</Text>
+              <TickerText name={r.meta.display} style={s.ticker} numberOfLines={1} />
               {r.sub ? <Text style={s.sub} numberOfLines={1}>{r.sub}</Text> : null}
             </View>
             <View style={s.rightCol}>

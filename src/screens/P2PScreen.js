@@ -6,6 +6,7 @@ import {
 import { fetchOrders, fetchCurrencies } from '../services/p2pClient';
 import { assetMeta, ONCHAIN_ASSETS } from '../constants/assets';
 import CurrencyPicker, { ALL, OFFCHAIN_QUOTES } from '../components/CurrencyPicker';
+import TickerText from '../components/TickerText';
 
 // Selectable codes. 'All' is supplied by the picker itself, and the off-chain
 // rails live in CurrencyPicker so the order-creation selectors share one list.
@@ -22,7 +23,8 @@ function formatDAI(uDAI) {
 function formatBase(order) {
   const t = (order && order.baseAsset) || 'DAI';
   const a = assetMeta(t);
-  return `${(order.daiAmount / 10 ** a.decimals).toLocaleString(undefined, { maximumFractionDigits: a.decimals === 2 ? 2 : 4 })} ${a.display}`;
+  const amount = (order.daiAmount / 10 ** a.decimals).toLocaleString(undefined, { maximumFractionDigits: a.decimals === 2 ? 2 : 4 });
+  return { amount, name: a.display };
 }
 
 function timeAgo(ts) {
@@ -59,7 +61,7 @@ export default function P2PScreen({ selectedAddress, activeNodeUrl, onNavigate, 
   const onRefresh = () => { setRefreshing(true); load(true); };
 
   const renderOrder = ({ item: order }) => {
-    const daiDisplay = formatBase(order);
+    const base = formatBase(order);
     return (
       <TouchableOpacity
         style={styles.orderCard}
@@ -72,7 +74,7 @@ export default function P2PScreen({ selectedAddress, activeNodeUrl, onNavigate, 
           <Text style={[styles.sideBadge, styles.sellBadge]}>SELL</Text>
         </View>
         <View style={styles.orderRow}>
-          <Text style={styles.orderMeta}>Amount: {daiDisplay}</Text>
+          <Text style={styles.orderMeta}>Amount: {base.amount} <TickerText name={base.name} style={styles.orderMeta} /></Text>
           <Text style={styles.orderMeta}>Limit: {order.minTrade}–{order.maxTrade?.toFixed(2)} {order.quoteCurrency}</Text>
         </View>
         <View style={styles.orderRow}>

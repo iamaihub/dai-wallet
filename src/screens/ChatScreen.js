@@ -6,6 +6,7 @@ import { loadItem, saveItem } from '../services/storage';
 import { rememberReply, resolveStoredReply } from '../services/on-device-reuse';
 import { STABLE_TICKERS, assetMeta } from '../constants/assets';
 import CurrencyPicker from '../components/CurrencyPicker';
+import TickerText from '../components/TickerText';
 
 const FEE_CURRENCY_CODES = ['DAI', ...STABLE_TICKERS];
 import {
@@ -972,7 +973,7 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
           <View style={s.feePanel}>
             <View style={s.feeRow}>
               <Text style={s.label}>MAX FEE <Text style={s.labelNote}>(data skills only)</Text></Text>
-              <Text style={s.feeValue}>{feeCurrency === 'DAI' ? _fmtDai(budget) : `${budget.toFixed(2)} ${assetMeta(feeCurrency).display}`}</Text>
+              <Text style={s.feeValue}>{feeCurrency === 'DAI' ? _fmtDai(budget) : <>{budget.toFixed(2)} <TickerText name={assetMeta(feeCurrency).display} style={s.feeValue} /></>}</Text>
             </View>
             {/* Fee currency — the miner receives exactly this currency. A
                 wrapped chip grid was fine at 15; at 156 it buries the slider. */}
@@ -1015,7 +1016,7 @@ export default function ChatScreen({ activeNodeUrl, nodes = [], selectedAddress,
             onPress={() => setFeeOpen(o => !o)}
           >
             <Text style={[s.roundBtnText, { fontSize: 11, color: feeOpen ? '#22c55e' : '#6b7280' }]}>
-              {feeCurrency === 'DAI' ? _fmtDai(budget) : `${budget.toFixed(2)} ${assetMeta(feeCurrency).display}`}
+              {feeCurrency === 'DAI' ? _fmtDai(budget) : <>{budget.toFixed(2)} <TickerText name={assetMeta(feeCurrency).display} style={{ color: feeOpen ? '#22c55e' : '#6b7280', fontSize: 11, fontFamily: 'Iceland_400Regular' }} /></>}
             </Text>
           </TouchableOpacity>
           <TextInput

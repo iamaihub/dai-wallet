@@ -32,6 +32,7 @@ import {
 import { ASSETS as CHAIN_ASSETS, STABLE_TICKERS, assetMeta } from './src/constants/assets';
 import CurrencyPicker from './src/components/CurrencyPicker';
 import AssetBalanceList from './src/components/AssetBalanceList';
+import TickerText from './src/components/TickerText';
 import {
   selectBestNode,
   discoverPeers,
@@ -40,12 +41,12 @@ import {
 import * as Storage from './src/services/storage';
 
 import { Header, TabBar, SegmentedControl } from './src/components';
+import { useWelcome, WelcomeProvider, WelcomeOverlay } from './src/components/WelcomeStories';
 import { Screen, useChromeInsets, CONTENT_TOP_GAP } from './src/components/Screen';
 import {
   HomeScreen,
   SendScreen,
   ReceiveScreen,
-  HistoryScreen,
   WalletsScreen,
   SettingsScreen,
   ChatScreen,
@@ -56,6 +57,7 @@ import {
   MyOrdersScreen,
   ReferralScreen,
   ExplorerScreen,
+  WebExplorerScreen,
   LendScreen,
   ProgramsScreen,
 } from './src/screens';
@@ -228,6 +230,10 @@ function DAIMinerWallet() {
 
   // Live translator (recomputed on language change => all strings update)
   const t = createTranslator(language);
+  const { sync: syncWelcome } = useWelcome();
+  useEffect(() => {
+    syncWelcome({ address: selectedAddress, lang: language });
+  }, [selectedAddress, language, syncWelcome]);
 
   // Language setter with persistence
   const changeLanguage = async (code) => {
@@ -713,8 +719,14 @@ function DAIMinerWallet() {
   const onLayoutRootView = useCallback(() => {}, []);
 
   const handleTabPress = (key) => {
-    if (key === 'p2p') { setP2pScreen('p2p'); setP2pParams({}); setP2pFilter(null); }
     setCurrentScreen(key);
+  };
+
+  const openTrade = (filter = null) => {
+    setP2pFilter(filter);
+    setP2pScreen('p2p');
+    setP2pParams({});
+    setCurrentScreen('p2p');
   };
 
   const openSettings = () => {
@@ -1250,6 +1262,10 @@ function DAIMinerWallet() {
                 <Text style={styles.actionIcon}>↓</Text>
                 <Text style={styles.actionText}>{t('action.receive')}</Text>
               </TouchableOpacity>
+              <TouchableOpacity style={styles.actionBtn} onPress={() => openTrade(null)}>
+                <Text style={styles.actionIcon}>⇋</Text>
+                <Text style={styles.actionText}>{t('action.trade')}</Text>
+              </TouchableOpacity>
             </View>
 
             {/* Recent */}
@@ -1312,9 +1328,10 @@ function DAIMinerWallet() {
               onPress={() => {}}
               style={{ width: '88%', maxWidth: 320, backgroundColor: '#0a0a0a', borderWidth: 1, borderColor: '#222', borderRadius: 10, padding: 16 }}
             >
-              <Text style={{ color: '#eee', fontSize: 16, fontFamily: 'Iceland_400Regular' }}>
-                {assetMeta(assetAction || 'DAI').display}
-              </Text>
+              <TickerText
+                name={assetMeta(assetAction || 'DAI').display}
+                style={{ color: '#eee', fontSize: 16, fontFamily: 'Iceland_400Regular' }}
+              />
               {!!assetAction && !!CHAIN_ASSETS[assetAction] && (
                 <Text style={{ color: '#666', fontSize: 12, fontFamily: 'Iceland_400Regular', marginTop: 2 }}>
                   {[CHAIN_ASSETS[assetAction].name, CHAIN_ASSETS[assetAction].country].filter(Boolean).join(' · ')}
@@ -1324,7 +1341,7 @@ function DAIMinerWallet() {
                 {[
                   { label: t('asset.send'), fn: () => { setSendCurrency(assetAction); setCurrentScreen('send'); } },
                   { label: t('asset.receive'), fn: () => setCurrentScreen('receive') },
-                  { label: t('asset.p2p'), fn: () => { setP2pFilter(assetAction); setP2pScreen('p2p'); setCurrentScreen('p2p'); } },
+                  { label: t('action.trade'), fn: () => openTrade(assetAction) },
                 ].map(b => (
                   <TouchableOpacity
                     key={b.label}
@@ -1390,12 +1407,13 @@ function DAIMinerWallet() {
               keyboardType="decimal-pad"
               textAlign="center"
             />
-            <Text style={styles.amountCurrency}>{assetMeta(sendCurrency).display}</Text>
+            <TickerText name={assetMeta(sendCurrency).display} style={styles.amountCurrency} />
             <Text style={styles.amountAvail}>
               Available: {(sendCurrency === 'DAI'
                 ? currentBalance
                 : ((assetBalances[selectedAddress] || {})[sendCurrency] || 0)
-              ).toFixed(2)} {assetMeta(sendCurrency).display}
+              ).toFixed(2)}{' '}
+              <TickerText name={assetMeta(sendCurrency).display} style={styles.amountAvail} />
             </Text>
           </View>
 
@@ -1415,7 +1433,7 @@ function DAIMinerWallet() {
           <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
             {[1, 5, 10].map(amt => (
               <TouchableOpacity key={amt} style={styles.presetBtn} onPress={() => setSendAmount(String(amt))}>
-                <Text style={styles.presetText}>{amt} {assetMeta(sendCurrency).display}</Text>
+                <Text style={styles.presetText}>{amt} <TickerText name={assetMeta(sendCurrency).display} style={styles.presetText} /></Text>
               </TouchableOpacity>
             ))}
             <TouchableOpacity style={styles.presetBtn} onPress={() => setSendAmount(String(Math.max(0, (sendCurrency === 'DAI' ? currentBalance : ((assetBalances[selectedAddress] || {})[sendCurrency] || 0)) - fee).toFixed(sendCurrency === 'DAI' ? 3 : 2)))}>
@@ -1428,7 +1446,7 @@ function DAIMinerWallet() {
               <Text style={[styles.fieldLabel, { marginBottom: 8 }]}>SUMMARY</Text>
               <View style={styles.summaryRow}>
                 <Text style={styles.summaryLabel}>Sending</Text>
-                <Text style={styles.summaryValue}>{amountNum.toFixed(2)} {assetMeta(sendCurrency).display}</Text>
+                <Text style={styles.summaryValue}>{amountNum.toFixed(2)} <TickerText name={assetMeta(sendCurrency).display} style={styles.summaryValue} /></Text>
               </View>
               <View style={styles.summaryRow}>
                 <Text style={styles.summaryLabel}>To</Text>
@@ -1438,7 +1456,7 @@ function DAIMinerWallet() {
               </View>
               <View style={styles.summaryRow}>
                 <Text style={styles.summaryLabel}>Fee</Text>
-                <Text style={[styles.summaryValue, { color: '#374151' }]}>{fee} {assetMeta(sendCurrency).display}</Text>
+                <Text style={[styles.summaryValue, { color: '#374151' }]}>{fee} <TickerText name={assetMeta(sendCurrency).display} style={[styles.summaryValue, { color: '#374151' }]} /></Text>
               </View>
             </View>
           ) : null}
@@ -1525,61 +1543,13 @@ function DAIMinerWallet() {
 
   if (currentScreen === 'history') {
     return (
-      <Screen>
-        <StatusBar barStyle="light-content" />
-        <Header title={t('history.title')} t={t} onSettingsPress={openSettings} />
-        <FlatList
-          data={txs}
-          keyExtractor={(item, i) => item.id || String(i)}
-          contentContainerStyle={{ paddingBottom: 100, paddingHorizontal: 10 }}
-          ListHeaderComponent={
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-              <Text style={[styles.sectionTitle, { flexShrink: 1, marginRight: 8, lineHeight: 20 }]} numberOfLines={1}>ALL TRANSACTIONS</Text>
-              <View style={{ flexDirection: 'row', gap: 12, flexShrink: 0 }}>
-                <TouchableOpacity onPress={() => setCurrentScreen('explorer')}>
-                  <Text style={{ color: '#22c55e', fontSize: 14, fontFamily: 'Iceland_400Regular', lineHeight: 20 }}>Explorer →</Text>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => refreshAll(false)}>
-                  <Text style={{ color: '#22c55e', fontSize: 14, fontFamily: 'Iceland_400Regular', lineHeight: 20 }}>{t('history.refresh')}</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          }
-          renderItem={({ item }) => {
-            const isOut = item.from === selectedAddress;
-            const isMining = item.type === 'mining' || item.type === 'reward';
-            return (
-              <View style={styles.txRow}>
-                <View style={[styles.txCircle, isOut && { backgroundColor: '#160a0a' }]}>
-                  <Text style={{ fontSize: 13, color: isMining ? '#22c55e' : isOut ? '#ef4444' : '#22c55e' }}>
-                    {isMining ? '⛏' : isOut ? '↑' : '↓'}
-                  </Text>
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.txType}>{(isOut ? t('history.sent') : t('history.received'))} · {item.type || t('history.tx')}</Text>
-                  <Text style={styles.txAddr} numberOfLines={1}>
-                    {isOut
-                      ? (item.to ? `${item.to.slice(0, 10)}…${item.to.slice(-4)}` : '')
-                      : (item.from ? `${item.from.slice(0, 10)}…${item.from.slice(-4)}` : '')}
-                  </Text>
-                  <Text style={{ color: '#374151', fontSize: 13, fontFamily: 'Iceland_400Regular', lineHeight: 18 }}>
-                    {new Date(item.timestamp || Date.now()).toLocaleString()}
-                  </Text>
-                </View>
-                <View style={{ alignItems: 'flex-end' }}>
-                  <Text style={[styles.txAmount, isOut && { color: '#ef4444' }]}>
-                    {isOut ? '-' : '+'}{Number(item.amount || 0).toFixed(2)}
-                  </Text>
-                  <Text style={styles.txStatus}>{item.status || t('status.confirmed')}</Text>
-                </View>
-              </View>
-            );
-          }}
-          ListEmptyComponent={
-            <Text style={{ color: '#374151', marginTop: 30, textAlign: 'center', fontFamily: 'Iceland_400Regular', fontSize: 15, lineHeight: 22 }}>
-              {t('history.no_history')}
-            </Text>
-          }
+      <Screen onLayout={onLayoutRootView}>
+        <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+        <ExplorerScreen
+          activeNodeUrl={activeNodeUrl}
+          initialQuery={selectedAddress || ''}
+          backTo="settings"
+          onNavigate={(screen) => setCurrentScreen(screen)}
         />
         <TabBar currentScreen={currentScreen} onTabPress={handleTabPress} t={t} />
       </Screen>
@@ -1590,10 +1560,7 @@ function DAIMinerWallet() {
     return (
       <Screen onLayout={onLayoutRootView}>
         <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
-        <ExplorerScreen
-          activeNodeUrl={activeNodeUrl}
-          onNavigate={(screen) => setCurrentScreen(screen)}
-        />
+        <WebExplorerScreen />
         <TabBar currentScreen={currentScreen} onTabPress={handleTabPress} t={t} />
       </Screen>
     );
@@ -1674,6 +1641,23 @@ function DAIMinerWallet() {
     );
   }
 
+  if (currentScreen === 'connect') {
+    return (
+      <Screen onLayout={onLayoutRootView}>
+        <StatusBar barStyle="light-content" />
+        <Header title={t('settings.lend_tab')} t={t} onSettingsPress={openSettings} />
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{ paddingBottom: 40, paddingHorizontal: 10 }}
+          keyboardShouldPersistTaps="handled"
+        >
+          <LendScreen t={t} />
+        </ScrollView>
+        <TabBar currentScreen={currentScreen} onTabPress={handleTabPress} t={t} />
+      </Screen>
+    );
+  }
+
   if (currentScreen === 'settings') {
     const settingsMenuRow = (label, sub, onPress) => (
       <TouchableOpacity
@@ -1700,8 +1684,8 @@ function DAIMinerWallet() {
             {settingsMenuRow(t('settings.language_tab'), lang ? lang.nativeName : language, () => setSettingsTab('language'))}
             {settingsMenuRow(t('settings.display_currency'), displayCurrency, () => setSettingsTab('display'))}
             {settingsMenuRow(t('settings.wallets_tab'), null, () => setSettingsTab('wallets'))}
+            {settingsMenuRow(t('tab.history'), null, () => setCurrentScreen('history'))}
             {settingsMenuRow(t('settings.programs_tab'), t('settings.programs_sub'), () => setSettingsTab('programs'))}
-            {settingsMenuRow(t('settings.lend_tab'), t('settings.lend_sub'), () => setSettingsTab('lend'))}
             {settingsMenuRow(t('settings.danger_tab'), null, () => setSettingsTab('danger'))}
           </ScrollView>
           <TabBar currentScreen={currentScreen} onTabPress={handleTabPress} t={t} />
@@ -2031,8 +2015,11 @@ function DAIMinerWallet() {
 export default function App() {
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
-      <DAIMinerWallet />
+      <WelcomeProvider>
+        <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+        <DAIMinerWallet />
+        <WelcomeOverlay />
+      </WelcomeProvider>
     </SafeAreaProvider>
   );
 }

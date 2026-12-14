@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { fetchMyOrders, fetchMyTrades, cancelOrder } from '../services/p2pClient';
 import { assetMeta } from '../constants/assets';
+import TickerText from '../components/TickerText';
 
 const DAI_DECIMALS = 1_000_000_000;
 
@@ -16,7 +17,8 @@ function formatDAI(uDAI) {
 function formatBase(order) {
   const t = (order && order.baseAsset) || 'DAI';
   const a = assetMeta(t);
-  return `${(order.daiAmount / 10 ** a.decimals).toLocaleString(undefined, { maximumFractionDigits: a.decimals === 2 ? 2 : 4 })} ${a.display}`;
+  const amount = (order.daiAmount / 10 ** a.decimals).toLocaleString(undefined, { maximumFractionDigits: a.decimals === 2 ? 2 : 4 });
+  return { amount, name: a.display, text: `${amount} ${a.display}` };
 }
 
 function timeAgo(ts) {
@@ -57,7 +59,7 @@ export default function MyOrdersScreen({ selectedAddress, activeNodeUrl, getPriv
   const onRefresh = () => { setRefreshing(true); loadData(true); };
 
   const doCancel = async (order) => {
-    Alert.alert('Cancel Order', `Cancel your ${order.side} order for ${formatBase(order)}?`, [
+    Alert.alert('Cancel Order', `Cancel your ${order.side} order for ${formatBase(order).text}?`, [
       { text: 'No', style: 'cancel' },
       {
         text: 'Yes, Cancel',
@@ -88,7 +90,7 @@ export default function MyOrdersScreen({ selectedAddress, activeNodeUrl, getPriv
             {(order.side || '').toUpperCase()}
           </Text>
         </View>
-        <Text style={styles.cardTitle}>{formatBase(order)}</Text>
+        <Text style={styles.cardTitle}>{formatBase(order).amount} <TickerText name={formatBase(order).name} style={styles.cardTitle} /></Text>
         <Text style={styles.cardMeta}>
           {order.pricePerDAI} {order.quoteCurrency}/DAI · Limit {order.minTrade}–{order.maxTrade?.toFixed(2)} {order.quoteCurrency}
         </Text>

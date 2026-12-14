@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { assetMeta, ONCHAIN_ASSETS } from '../constants/assets';
+import TickerText from '../components/TickerText';
 import {
   fetchTrade, fetchOrder, selectOrder,
   markPaymentSent, releaseTrade, cancelTrade, disputeTrade,
@@ -20,7 +21,8 @@ function formatDAI(uDAI) {
 function formatBase(order) {
   const t = (order && order.baseAsset) || 'DAI';
   const a = assetMeta(t);
-  return `${(order.daiAmount / 10 ** a.decimals).toLocaleString(undefined, { maximumFractionDigits: a.decimals === 2 ? 2 : 4 })} ${a.display}`;
+  const amount = (order.daiAmount / 10 ** a.decimals).toLocaleString(undefined, { maximumFractionDigits: a.decimals === 2 ? 2 : 4 });
+  return { amount, name: a.display, text: `${amount} ${a.display}` };
 }
 
 function formatCountdown(ms) {
@@ -188,7 +190,7 @@ export default function TradeScreen({
             <Text style={styles.bigPrice}>{order.pricePerDAI} <Text style={styles.green}>{order.quoteCurrency}</Text></Text>
             <Text style={[styles.badge, styles.sellBadge]}>SELL</Text>
           </View>
-          <Text style={styles.meta}>Available: {formatBase(order)}</Text>
+          <Text style={styles.meta}>Available: {formatBase(order).amount} <TickerText name={formatBase(order).name} style={styles.meta} /></Text>
           <Text style={styles.meta}>Limit: {order.minTrade} – {order.maxTrade?.toFixed(2)} {order.quoteCurrency}</Text>
           <Text style={styles.meta}>Maker: {order.maker?.slice(0, 24)}…</Text>
         </View>

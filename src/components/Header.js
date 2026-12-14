@@ -12,10 +12,13 @@ export default function Header({ title, onSettingsPress, t }) {
         />
         <Text style={styles.title}>{title || (t ? t('app.title') : 'DAI Wallet')}</Text>
       </View>
-      <TouchableOpacity onPress={onSettingsPress}>
-        <Text style={styles.settingsLink}>
-          {t ? t('nav.settings') : 'Settings'}
-        </Text>
+      <TouchableOpacity
+        onPress={onSettingsPress}
+        accessibilityRole="button"
+        accessibilityLabel={t ? t('nav.settings') : 'Settings'}
+        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      >
+        <Text style={styles.settingsLink}>⋮</Text>
       </TouchableOpacity>
     </View>
   );
@@ -46,6 +49,9 @@ const styles = StyleSheet.create({
   },
   settingsLink: {
     color: '#22c55e',
-    fontWeight: '600',
+    fontWeight: '700',
+    fontSize: 28,
+    lineHeight: 32,
+    paddingHorizontal: 4,
   },
 });

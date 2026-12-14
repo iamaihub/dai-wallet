@@ -6,10 +6,15 @@ React Native mobile wallet for the DAI Miner Network. Connects to any running mi
 
 - **Multi-wallet** — create or import any number of DAI addresses
 - **Live balance** — polls the connected miner node every ~8 s
-- **Send / Receive** — real on-chain signed transfers with QR scan
-- **Transaction history** — node history merged with local pending txs
+- **Send / Receive / Trade** — signed transfers, a receive QR, and the P2P book
+- **History** — Settings → History opens the explorer on this wallet's address
+- **Explorer** — the public chain explorer (iamai.kg/explorer). Home on a local 0.5.1 node is the owner's space
+- **Space** — a first-person world on the computer that runs the node. The owner is the admin. A visitor is another DAI address
+- **Files and programs** — a shared file opens as a page. A program runs on the owner's computer. Publishing a program costs 1 DAI
+- **Daipers** — people who build decentralized AI-powered apps (DAI-app-ers) on this wallet and the SDKs
+- **AI** — chat with the miner network; autocomplete from on-chain job history (`/api/search/suggest`) and cached replies for repetitive questions (`/api/search/history-match`)
+- **Connect** — lend this phone's memory to a computer on the same Wi-Fi
 - **AI Screen** — submit wallet addresses for human/AI identity verification; displays verdict, confidence, sanctions check (OFAC, EU, UK), and full DAI profile
-- **Ask AI (Chat)** — chat with the miner network; autocomplete from on-chain job history (`/api/search/suggest`) and cached replies for repetitive questions (`/api/search/history-match`)
 - **Multi-node failover** — connects to the fastest available node; auto-switches on failure
 - **IPFS peer discovery** — when no node is configured or all nodes are offline, discovers active miners from the IPFS peer directory published by the bootnode
 - **16 languages** — full live i18n (English, French, Chinese, Spanish, Hindi, Russian, Arabic, and more)

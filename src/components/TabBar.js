@@ -3,10 +3,10 @@ import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { useChromeInsets, TAB_BAR_CONTENT_HEIGHT } from './Screen';
 
 const TABS = [
-  { key: 'home',    icon: '●', iconOff: '○', labelKey: 'tab.home' },
-  { key: 'history', icon: '⇄', iconOff: '⇄', labelKey: 'tab.history' },
-  { key: 'p2p',     icon: '⇋', iconOff: '⇋', label: 'P2P' },
-  { key: 'chat',    icon: '✦', iconOff: '✦', label: 'Ask AI' },
+  { key: 'explorer', icon: '⌕', iconOff: '⌕', labelKey: 'tab.explorer' },
+  { key: 'chat',     icon: '✦', iconOff: '✦', labelKey: 'tab.ai' },
+  { key: 'home',     icon: '●', iconOff: '○', labelKey: 'tab.home' },
+  { key: 'connect',  icon: '⧉', iconOff: '⧉', labelKey: 'tab.connect' },
 ];
 
 export default function TabBar({ currentScreen, onTabPress, t }) {
@@ -33,7 +33,12 @@ export default function TabBar({ currentScreen, onTabPress, t }) {
             <Text style={[styles.tabIcon, isActive && styles.tabIconActive]}>
               {isActive ? tab.icon : tab.iconOff}
             </Text>
-            <Text style={[styles.tabText, isActive && styles.tabTextActive]}>
+            <Text
+              style={[styles.tabText, isActive && styles.tabTextActive]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.7}
+            >
               {label}
             </Text>
           </TouchableOpacity>

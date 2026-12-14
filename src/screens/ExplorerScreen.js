@@ -10,18 +10,18 @@ function fmtDAI(v) { return ((v || 0) / DAI).toLocaleString(undefined, { maximum
 function fmtTime(ts) { return ts ? new Date(ts).toLocaleString() : '—'; }
 function fmtAddr(a) { return a ? a.slice(0, 10) + '…' + a.slice(-6) : '—'; }
 
-export default function ExplorerScreen({ activeNodeUrl, onNavigate }) {
-  const [query, setQuery]         = useState('');
+export default function ExplorerScreen({ activeNodeUrl, onNavigate, initialQuery, backTo }) {
+  const [query, setQuery]         = useState(initialQuery || '');
   const [result, setResult]       = useState(null);
   const [blocks, setBlocks]       = useState([]);
   const [page, setPage]           = useState(0);
   const [totalBlocks, setTotal]   = useState(0);
   const [loading, setLoading]     = useState(false);
-  const [tab, setTab]             = useState('blocks'); // 'blocks' | 'result'
+  const [tab, setTab]             = useState(initialQuery ? 'result' : 'blocks'); // 'blocks' | 'result'
 
-  const loadBlocks = useCallback(async (p = 0) => {
+  const loadBlocks = useCallback(async (p = 0, silent = false) => {
     if (!activeNodeUrl) return;
-    setLoading(true);
+    if (!silent) setLoading(true);
     try {
       const res = await fetch(`${activeNodeUrl}/api/explorer/blocks?page=${p}&limit=20`);
       const data = await res.json();
@@ -29,22 +29,44 @@ export default function ExplorerScreen({ activeNodeUrl, onNavigate }) {
       setTotal(data.total || 0);
       setPage(p);
     } catch { /* keep stale */ }
-    setLoading(false);
+    if (!silent) setLoading(false);
   }, [activeNodeUrl]);
 
-  useEffect(() => { loadBlocks(0); }, [loadBlocks]);
+  useEffect(() => { loadBlocks(0, !!initialQuery); }, [loadBlocks, initialQuery]);
 
-  const search = async () => {
-    if (!query.trim() || !activeNodeUrl) return;
+  const search = async (raw) => {
+    const term = (typeof raw === 'string' ? raw : query).trim();
+    if (!term || !activeNodeUrl) return;
+    if (typeof raw === 'string') setQuery(term);
     setLoading(true);
     setTab('result');
     try {
-      const res = await fetch(`${activeNodeUrl}/api/explorer/search?q=${encodeURIComponent(query.trim())}`);
+      const res = await fetch(`${activeNodeUrl}/api/explorer/search?q=${encodeURIComponent(term)}`);
       const data = await res.json();
       setResult(data);
     } catch (e) { setResult({ type: 'error', message: e.message }); }
     setLoading(false);
   };
+
+  // History opens this screen with the wallet address already searched.
+  useEffect(() => {
+    const term = (initialQuery || '').trim();
+    if (!term || !activeNodeUrl) return;
+    let cancelled = false;
+    (async () => {
+      setLoading(true);
+      setTab('result');
+      try {
+        const res = await fetch(`${activeNodeUrl}/api/explorer/search?q=${encodeURIComponent(term)}`);
+        const data = await res.json();
+        if (!cancelled) setResult(data);
+      } catch (e) {
+        if (!cancelled) setResult({ type: 'error', message: e.message });
+      }
+      if (!cancelled) setLoading(false);
+    })();
+    return () => { cancelled = true; };
+  }, [initialQuery, activeNodeUrl]);
 
   const viewBlock = async (height) => {
     if (!activeNodeUrl) return;
@@ -154,7 +176,7 @@ export default function ExplorerScreen({ activeNodeUrl, onNavigate }) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => onNavigate('home')}>
+        <TouchableOpacity onPress={() => onNavigate(backTo || 'home')}>
           <Text style={styles.back}>← Back</Text>
         </TouchableOpacity>
         <Text style={styles.title}>Blockchain Explorer</Text>

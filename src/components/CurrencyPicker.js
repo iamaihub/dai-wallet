@@ -19,6 +19,7 @@ import {
 } from 'react-native';
 import { ASSETS, ONCHAIN_ASSETS } from '../constants/assets';
 import { useChromeInsets, CONTENT_TOP_GAP } from './Screen';
+import TickerText from './TickerText';
 
 export const ALL = 'All';
 const ROW_H = 56;
@@ -40,10 +41,14 @@ function buildRows(codes, markCodes = null) {
     const a = ASSETS[code];
     // ⚡ flags an on-chain quote: those swaps settle atomically, with no
     // off-chain payment step, which changes what the order means.
-    const title = (a?.display || code) + (mark?.has(code) ? ' ⚡' : '');
+    const display = a?.display || code;
+    const bolt = !!mark?.has(code);
+    const title = display + (bolt ? ' ⚡' : '');
     const subtitle = a ? [a.name, a.country].filter(Boolean).join(' · ') : 'Payment method';
     return {
       code,
+      display,
+      bolt,
       title,
       subtitle,
       // ticker, ISO, name and country all match, so "bhu", "BTN", "ngultrum"
@@ -100,7 +105,7 @@ export default function CurrencyPicker({
   const close = useCallback(() => { setOpen(false); setQuery(''); setDebounced(''); }, []);
   const pick = useCallback(code => { onChange?.(code); close(); }, [onChange, close]);
 
-  const selected = value === ALL
+  const selectedName = value === ALL
     ? allLabel
     : (!value ? placeholder : (ASSETS[value]?.display || value));
 
@@ -115,7 +120,8 @@ export default function CurrencyPicker({
       onPress={() => pick(item.code)}
     >
       <Text style={[s.rowTitle, item.code === value && s.rowTitleActive]} numberOfLines={1}>
-        {item.title}
+        <TickerText name={item.display || item.title} style={[s.rowTitle, item.code === value && s.rowTitleActive]} />
+        {item.bolt ? ' ⚡' : ''}
       </Text>
       <Text style={s.rowSub} numberOfLines={1}>{item.subtitle}</Text>
     </TouchableOpacity>
@@ -125,7 +131,7 @@ export default function CurrencyPicker({
     <>
       <TouchableOpacity style={s.trigger} onPress={() => setOpen(true)}>
         {label ? <Text style={s.triggerLabel}>{label}</Text> : null}
-        <Text style={s.triggerText} numberOfLines={1}>{selected}</Text>
+        <TickerText name={selectedName} style={s.triggerText} numberOfLines={1} />
         <Text style={s.triggerChevron}>▾</Text>
       </TouchableOpacity>
 
