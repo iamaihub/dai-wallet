@@ -42,6 +42,7 @@ import * as Storage from './src/services/storage';
 
 import { Header, TabBar, SegmentedControl } from './src/components';
 import { useWelcome, WelcomeProvider, WelcomeOverlay } from './src/components/WelcomeStories';
+import LocalModelOffer from './src/components/LocalModelOffer';
 import { Screen, useChromeInsets, CONTENT_TOP_GAP } from './src/components/Screen';
 import {
   HomeScreen,
@@ -2019,6 +2020,7 @@ export default function App() {
         <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
         <DAIMinerWallet />
         <WelcomeOverlay />
+        <LocalModelOffer />
       </WelcomeProvider>
     </SafeAreaProvider>
   );
