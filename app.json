@@ -14,10 +14,12 @@
     "assetBundlePatterns": [
       "**/*"
     ],
+    "scheme": "dai",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.dai.wallet",
-      "buildNumber": "17"
+      "buildNumber": "17",
+      "associatedDomains": ["applinks:iamai.kg"]
     },
     "android": {
       "adaptiveIcon": {
@@ -26,6 +28,19 @@
       },
       "package": "com.dai.wallet",
       "versionCode": 17,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [{ "scheme": "https", "host": "iamai.kg", "pathPrefix": "/explorer" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        },
+        {
+          "action": "VIEW",
+          "data": [{ "scheme": "dai" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
       "permissions": [
         "CAMERA",
         "INTERNET",

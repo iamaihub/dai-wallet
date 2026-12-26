@@ -43,6 +43,7 @@ import * as Storage from './src/services/storage';
 import { Header, TabBar, SegmentedControl } from './src/components';
 import { useWelcome, WelcomeProvider, WelcomeOverlay } from './src/components/WelcomeStories';
 import LocalModelOffer from './src/components/LocalModelOffer';
+import DeepLinkLease from './src/components/DeepLinkLease';
 import { Screen, useChromeInsets, CONTENT_TOP_GAP } from './src/components/Screen';
 import {
   HomeScreen,
@@ -2021,6 +2022,7 @@ export default function App() {
         <DAIMinerWallet />
         <WelcomeOverlay />
         <LocalModelOffer />
+        <DeepLinkLease />
       </WelcomeProvider>
     </SafeAreaProvider>
   );
