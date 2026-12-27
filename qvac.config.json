@@ -1,5 +1,7 @@
 {
-  "plugins": [],
+  "plugins": [
+    "@qvac/sdk/llamacpp-completion/plugin"
+  ],
   "rpcServerProvider": "@qvac/sdk/ggml-rpc-server/provider",
   "includeAudioDecoder": false,
   "loggerLevel": "warn"

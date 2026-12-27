@@ -19,7 +19,7 @@ const DAI_DECIMALS = 1_000_000_000;
 
 // === Clean imports from the new structured src/ ===
 import { STORAGE_KEYS, DEFAULT_WALLET_NODES } from './src/constants';
-import { createTranslator, detectDefaultLanguage, normalizeLanguageCode, SUPPORTED_LANGUAGES } from './src/i18n';
+import { createTranslator, normalizeLanguageCode, SUPPORTED_LANGUAGES } from './src/i18n';
 import {
   deriveFromPrivateKey,
   generateNewWallet,
@@ -43,6 +43,7 @@ import * as Storage from './src/services/storage';
 import { Header, TabBar, SegmentedControl } from './src/components';
 import { useWelcome, WelcomeProvider, WelcomeOverlay } from './src/components/WelcomeStories';
 import LocalModelOffer from './src/components/LocalModelOffer';
+import LanguageGate from './src/components/LanguageGate';
 import DeepLinkLease from './src/components/DeepLinkLease';
 import { Screen, useChromeInsets, CONTENT_TOP_GAP } from './src/components/Screen';
 import {
@@ -329,11 +330,6 @@ function DAIMinerWallet() {
       if (loadedLang && SUPPORTED_LANGUAGES.some(l => l.code === loadedLang)) {
         setLanguage(loadedLang);
         if (loadedLang !== storedLang) await Storage.saveLanguage(loadedLang);
-      } else {
-        // First run or invalid: auto-detect
-        const detected = detectDefaultLanguage();
-        setLanguage(detected);
-        await Storage.saveLanguage(detected);
       }
 
       const loadedCcy = await Storage.loadDisplayCurrency();
@@ -2017,13 +2013,15 @@ function DAIMinerWallet() {
 export default function App() {
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <WelcomeProvider>
-        <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
-        <DAIMinerWallet />
-        <WelcomeOverlay />
-        <LocalModelOffer />
-        <DeepLinkLease />
-      </WelcomeProvider>
+      <LanguageGate>
+        <WelcomeProvider>
+          <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+          <DAIMinerWallet />
+          <WelcomeOverlay />
+          <LocalModelOffer />
+          <DeepLinkLease />
+        </WelcomeProvider>
+      </LanguageGate>
     </SafeAreaProvider>
   );
 }
